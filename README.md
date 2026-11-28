@@ -1,0 +1,42 @@
+# Talent Path
+
+**For World of Warcraft: Forever.** Pick a talent build for your specialization, and Talent Path tells you which talent to take each time you level up, from level 10 to 60.
+
+## Features
+
+- 105 builds for all 9 classes and all 27 specializations: raid, dungeon, PvP, and leveling builds where available.
+- A reminder pops up at every level with the exact talent, its rank and its tree. Click it to open the full plan.
+- "My build" tab: your next talent in large, and the full order from level 10 to 60, with the points you have already passed dimmed.
+- "Choose a build" tab: pick your specialization, then the build that fits what you play.
+- Talent names come from the game, so they appear in your client's language. The interface is in English and French.
+- Hover any talent to see its tooltip.
+- Light: it does not change the talent frame and has nothing to configure.
+
+## Commands
+
+- `/tpath` or `/chemin`: show or hide the window
+- `/tpath test`: preview the level-up reminder for your current level
+- `/tpath reset`: move the window back to its default position
+- `/tpath help`: list the commands
+
+You can also open it from the addon menu next to the minimap. Your chosen build is saved per character.
+
+## Where the builds come from
+
+The builds and their level-by-level order come from Wowhead's WoW Forever class guides (November 2026). For some builds (Rogue, Warlock and Restoration Druid), the guides give the final build but no order. For those, Talent Path uses a valid order built from the final build and says so on screen.
+
+---
+
+# Chemin de talents
+
+**Pour World of Warcraft: Forever.** Choisis un build pour ta spécialisation, et Chemin de talents te dit quel talent prendre à chaque niveau, du niveau 10 au niveau 60.
+
+- 105 builds pour les 9 classes et les 27 spécialisations : raid, donjon, PvP et montée de niveau quand ils existent.
+- Un rappel apparaît à chaque niveau avec le talent exact, son rang et son arbre.
+- Onglet « Mon build » : ton prochain talent et l'ordre complet du niveau 10 au niveau 60.
+- Onglet « Choisir un build » : choisis ta spécialisation puis ton build.
+- Les noms des talents viennent du jeu, dans la langue de ton client. Interface en français et en anglais.
+
+Commandes : `/chemin` (afficher ou cacher), `/chemin test` (aperçu du rappel), `/chemin reset` (replacer la fenêtre), `/chemin aide`.
+
+Les builds viennent des guides de classe Wowhead pour WoW Forever (novembre 2026). Pour les builds sans ordre publié (Voleur, Démoniste, Druide Restauration), l'addon utilise un ordre valide construit à partir du build final et l'indique à l'écran.

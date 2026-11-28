@@ -1,0 +1,20 @@
+## Interface: 16001
+## Title: Talent Path
+## Title-frFR: Chemin de talents
+## Notes: Pick a talent build for your spec and get told which talent to take at every level.
+## Notes-frFR: Choisis un build pour ta spécialisation et sache quel talent prendre à chaque niveau.
+## Author: Aipickk
+## Version: 1.0.0
+## Category: Leveling
+## Category-frFR: Montée de niveau
+## IconTexture: Interface\AddOns\TalentPath\Media\Logo
+## SavedVariables: TalentPathDB
+## SavedVariablesPerCharacter: TalentPathCharDB
+## AddonCompartmentFunc: TalentPath_OnAddonCompartmentClick
+
+Locales\enUS.lua
+Locales\frFR.lua
+Data\Classes.lua
+Data\Builds.lua
+Core.lua
+UI.lua
