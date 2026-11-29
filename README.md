@@ -25,6 +25,12 @@ You can also open it from the addon menu next to the minimap. Your chosen build 
 
 The builds and their level-by-level order come from Wowhead's WoW Forever class guides (November 2026). For some builds (Rogue, Warlock and Restoration Druid), the guides give the final build but no order. For those, Talent Path uses a valid order built from the final build and says so on screen.
 
+## Minimap button and settings
+
+- A button sits around the minimap: left click opens or closes the window, right click opens the settings, and you can drag it around the minimap.
+- Talent Path has its own page in the game menu: Options > AddOns > Talent Path.
+- To hide or show the minimap button: the checkbox on that page, or `/tpath minimap`.
+
 ---
 
 # Chemin de talents
@@ -40,3 +46,9 @@ The builds and their level-by-level order come from Wowhead's WoW Forever class 
 Commandes : `/chemin` (afficher ou cacher), `/chemin test` (aperçu du rappel), `/chemin reset` (replacer la fenêtre), `/chemin aide`.
 
 Les builds viennent des guides de classe Wowhead pour WoW Forever (novembre 2026). Pour les builds sans ordre publié (Voleur, Démoniste, Druide Restauration), l'addon utilise un ordre valide construit à partir du build final et l'indique à l'écran.
+
+## Bouton de la minicarte et réglages
+
+- Un bouton se trouve autour de la minicarte : clic gauche pour ouvrir ou fermer la fenêtre, clic droit pour les réglages, et tu peux le faire glisser autour de la minicarte.
+- Chemin de talents a sa propre page dans le menu du jeu : Options > AddOns > Chemin de talents.
+- Pour cacher ou afficher le bouton de la minicarte : la case de cette page, ou `/chemin minicarte`.

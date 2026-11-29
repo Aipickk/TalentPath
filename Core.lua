@@ -216,6 +216,9 @@ SlashCmdList["TALENTPATH"] = function(msg)
     elseif msg == "reset" then
         ns.ResetPosition()
         ns.Print(L["RESET_DONE"])
+    elseif msg == "minimap" or msg == "minicarte" then
+        local m = ns.db.minimap or {}
+        ns.SetMinimapButtonShown(m.hide == true)
     elseif msg == "help" or msg == "aide" or msg == "?" then
         ns.Print(L["HELP"])
     else

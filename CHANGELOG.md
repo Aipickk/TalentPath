@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Minimap button: left click opens or closes the window, right click opens the settings, drag it to move it around the minimap.
+- New settings page in the game menu: Options > AddOns > Talent Path, with a button to open the window and the list of commands.
+- Option to hide the minimap button, and new command `/tpath minimap`.
+
 ## 1.0.0
 
 - First release for WoW Forever (interface 16001).
@@ -12,6 +18,12 @@
 ---
 
 # Journal des modifications
+
+## 1.1.0
+
+- Bouton autour de la minicarte : clic gauche pour ouvrir ou fermer la fenêtre, clic droit pour les réglages, glisser pour le déplacer.
+- Nouvelle page de réglages dans le menu du jeu : Options > AddOns > Chemin de talents, avec un bouton pour ouvrir la fenêtre et la liste des commandes.
+- Option pour cacher le bouton de la minicarte, et nouvelle commande `/chemin minicarte`.
 
 ## 1.0.0
 

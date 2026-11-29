@@ -11,6 +11,7 @@ local INNER = WIDTH - PAD * 2
 local ROW_HEIGHT = 26
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local LOGO = "Interface\\AddOns\\TalentPath\\Media\\Logo"
+ns.OPTIONS = { logo = LOGO, angle = 215 }
 local QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark"
 
 -- Night-sky palette with gold accents.
