@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- New: a short chime plays with the level-up reminder (the addon's own sound, played on the Master channel).
+- New settings on the Options > AddOns page: turn the chat message on or off, turn the sound on or off, and set the sound volume from 10 to 100 % with a Test button.
+- New command: `/tpath sound` turns the sound on or off.
+
 ## 1.1.0
 
 - Minimap button: left click opens or closes the window, right click opens the settings, drag it to move it around the minimap.
@@ -18,6 +24,12 @@
 ---
 
 # Journal des modifications
+
+## 1.2.0
+
+- Nouveau : un petit carillon accompagne le rappel de niveau (le son de l'addon, joué sur le canal principal).
+- Nouveaux réglages sur la page Options > AddOns : activer ou couper le message dans la discussion, activer ou couper le son, et régler le volume du son de 10 à 100 % avec un bouton Tester.
+- Nouvelle commande : `/chemin son` active ou coupe le son.
 
 ## 1.1.0
 

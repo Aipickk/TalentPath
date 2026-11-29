@@ -5,7 +5,9 @@ local L = ns.L
 -- Minimap button and settings page (Options > AddOns).
 --
 -- Each addon sets, before this file runs or at login:
---   ns.OPTIONS = { logo = path, skipPage = bool, enabled = function() }
+--   ns.OPTIONS = { logo = path, angle = degrees, skipPage = bool, enabled = function(),
+--                  checks = { { localeKey, get, set }, ... },
+--                  steppers = { { localeKey, getText, step(dir), testKey, test }, ... } }
 -- and provides ns.ToggleWindow() and ns.db.
 ----------------------------------------------------------------------
 
@@ -174,6 +176,43 @@ local function Checkbox(parent, label, get, set)
     return b
 end
 
+-- A label with - and + buttons around a value, and an optional test button.
+local function Stepper(parent, label, getText, step, testLabel, test)
+    local b = CreateFrame("Frame", nil, parent, "BackdropTemplate")
+    b:SetSize(380, 30)
+    b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
+    b:SetBackdropColor(0.08, 0.08, 0.09, 0.9)
+    b:SetBackdropBorderColor(0.28, 0.28, 0.30, 1)
+    local text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    text:SetPoint("LEFT", 10, 0)
+    text:SetText(label)
+    local plus = CreateFrame("Button", nil, b, "UIPanelButtonTemplate")
+    plus:SetSize(24, 20)
+    plus:SetPoint("RIGHT", -6, 0)
+    plus:SetText("+")
+    local value = b:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    value:SetWidth(50)
+    value:SetJustifyH("CENTER")
+    value:SetPoint("RIGHT", plus, "LEFT", -2, 0)
+    local minus = CreateFrame("Button", nil, b, "UIPanelButtonTemplate")
+    minus:SetSize(24, 20)
+    minus:SetPoint("RIGHT", value, "LEFT", -2, 0)
+    minus:SetText("-")
+    b.Refresh = function()
+        value:SetText(getText())
+    end
+    plus:SetScript("OnClick", function() step(1); b.Refresh() end)
+    minus:SetScript("OnClick", function() step(-1); b.Refresh() end)
+    if test then
+        local t = CreateFrame("Button", nil, b, "UIPanelButtonTemplate")
+        t:SetSize(70, 20)
+        t:SetPoint("RIGHT", minus, "LEFT", -8, 0)
+        t:SetText(testLabel)
+        t:SetScript("OnClick", test)
+    end
+    return b
+end
+
 local function CreatePage()
     if category ~= nil or not (Settings and Settings.RegisterCanvasLayoutCategory) then
         return
@@ -208,8 +247,24 @@ local function CreatePage()
         function(v) ns.SetMinimapButtonShown(v) end)
     check:SetPoint("TOPLEFT", open, "BOTTOMLEFT", 0, -14)
 
+    -- Extra options given by the addon: { { localeKey, get, set }, ... }
+    local last, checks = check, { check }
+    for _, opt in ipairs(ns.OPTIONS.checks or {}) do
+        local c = Checkbox(p, L[opt[1]], opt[2], opt[3])
+        c:SetPoint("TOPLEFT", last, "BOTTOMLEFT", 0, -6)
+        last = c
+        checks[#checks + 1] = c
+    end
+
+    for _, opt in ipairs(ns.OPTIONS.steppers or {}) do
+        local c = Stepper(p, L[opt[1]], opt[2], opt[3], opt[4] and L[opt[4]], opt[5])
+        c:SetPoint("TOPLEFT", last, "BOTTOMLEFT", 0, -6)
+        last = c
+        checks[#checks + 1] = c
+    end
+
     local help = p:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    help:SetPoint("TOPLEFT", check, "BOTTOMLEFT", 0, -16)
+    help:SetPoint("TOPLEFT", last, "BOTTOMLEFT", 0, -16)
     help:SetWidth(560)
     help:SetJustifyH("LEFT")
     help:SetText(L["HELP"])
@@ -218,7 +273,11 @@ local function CreatePage()
     author:SetPoint("TOPLEFT", help, "BOTTOMLEFT", 0, -16)
     author:SetText("Aipickk")
 
-    p:SetScript("OnShow", function() check.Refresh() end)
+    p:SetScript("OnShow", function()
+        for _, c in ipairs(checks) do
+            c.Refresh()
+        end
+    end)
 
     category = Settings.RegisterCanvasLayoutCategory(p, L["TITLE"])
     Settings.RegisterAddOnCategory(category)

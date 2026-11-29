@@ -11,7 +11,17 @@ local INNER = WIDTH - PAD * 2
 local ROW_HEIGHT = 26
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local LOGO = "Interface\\AddOns\\TalentPath\\Media\\Logo"
-ns.OPTIONS = { logo = LOGO, angle = 215 }
+ns.OPTIONS = { logo = LOGO, angle = 215,
+    checks = {
+        { "OPT_CHAT", function() return ns.db.chat end, function(v) ns.db.chat = v end },
+        { "OPT_SOUND", function() return ns.db.sound end, function(v) ns.db.sound = v end },
+    },
+    steppers = {
+        { "OPT_VOLUME", function() return (ns.db.volume or 70) .. " %" end,
+          function(dir) ns.db.volume = math.min(100, math.max(10, (ns.db.volume or 70) + dir * 10)) end,
+          "OPT_TEST", function() ns.PlayReminderSound(true) end },
+    },
+}
 local QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark"
 
 -- Night-sky palette with gold accents.

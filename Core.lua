@@ -134,6 +134,12 @@ local function InitDB()
     if TalentPathDB.chat == nil then
         TalentPathDB.chat = true
     end
+    if TalentPathDB.sound == nil then
+        TalentPathDB.sound = true
+    end
+    if TalentPathDB.volume == nil then
+        TalentPathDB.volume = 70
+    end
     ns.db = TalentPathDB
     ns.charDB = TalentPathCharDB
 end
@@ -144,6 +150,21 @@ end
 
 function ns.Print(text)
     DEFAULT_CHAT_FRAME:AddMessage("|cffffd166" .. L["TITLE"] .. "|r: " .. text)
+end
+
+local SOUND_PATH = "Interface\\AddOns\\TalentPath\\Media\\Sounds\\LevelUp_%d.ogg"
+
+-- Plays the addon's own chime at the chosen volume (0 = silent). The game
+-- gives addons no volume setting, so each level is its own file.
+function ns.PlayReminderSound(force)
+    if not force and not ns.db.sound then
+        return
+    end
+    local level = math.floor((ns.db.volume or 70) / 10 + 0.5) * 10
+    if level <= 0 or not PlaySoundFile then
+        return
+    end
+    pcall(PlaySoundFile, SOUND_PATH:format(math.min(100, level)), "Master")
 end
 
 function ns.RemindLevel(level)
@@ -159,6 +180,7 @@ function ns.RemindLevel(level)
         ns.Print(string.format(L["CHAT_LEVEL"], level, ns.GetSpellName(pick.spell), pick.rank,
             ns.TreeName(classFile, pick.tree)))
     end
+    ns.PlayReminderSound()
     if ns.ShowPopup then
         ns.ShowPopup(level, pick, classFile)
     end
@@ -213,6 +235,10 @@ SlashCmdList["TALENTPATH"] = function(msg)
     if msg == "test" then
         local level = ns.NextLevel(ns.PlayerLevel()) or ns.MAX_LEVEL
         ns.RemindLevel(math.min(level, ns.MAX_LEVEL))
+    elseif msg == "sound" or msg == "son" then
+        ns.db.sound = not ns.db.sound
+        ns.Print(ns.db.sound and L["SOUND_ON"] or L["SOUND_OFF"])
+        ns.PlayReminderSound()
     elseif msg == "reset" then
         ns.ResetPosition()
         ns.Print(L["RESET_DONE"])
