@@ -211,7 +211,7 @@ end
 local function BuildShell()
     frame = CreateFrame("Frame", "TalentPathFrame", UIParent, "BackdropTemplate")
     frame:SetSize(WIDTH, HEIGHT)
-    frame:SetFrameStrata("MEDIUM")
+    frame:SetFrameStrata("HIGH")
     frame:SetClampedToScreen(true)
     Paint(frame, C.bg, C.border)
     ns.ThemeDecorate(frame)
@@ -840,7 +840,7 @@ function ns.UpdateWindowLayer()
     if talents and talents:IsShown() then
         frame:SetFrameStrata("DIALOG")
     else
-        frame:SetFrameStrata("MEDIUM")
+        frame:SetFrameStrata("HIGH")
     end
     frame:Raise()
 end

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.3
+
+- The window now sits above the game's unit frames and other buttons, which no longer show through it.
+
 ## 1.5.2
 
 - Choose tab: long specialisation names ("Beast Mastery", "Maîtrise des bêtes") go on two lines instead of being cut.
@@ -53,6 +57,10 @@
 ---
 
 # Journal des modifications
+
+## 1.5.3
+
+- La fenêtre passe au-dessus des cadres de personnage du jeu et des autres boutons, qui ne s'affichent plus par-dessus.
 
 ## 1.5.2
 
