@@ -58,3 +58,11 @@ L["TF_NO_BUILD"] = "Aucun build choisi : clique ici pour en choisir un."
 L["TF_MISSING"] = "%s n'est pas dans cet arbre de talents. Le jeu a peut-être changé l'arbre : la surbrillance s'arrête ici."
 L["TF_TIP_NEXT"] = "Chemin de talents : prochain talent de ton build"
 L["TF_TIP_PLAN"] = "Chemin de talents : %d rang(s) dans ton build"
+
+-- Mise en forme de la fenêtre (1.5.0)
+L["RAIL_PATH"] = "Mon build"
+L["RAIL_CHOOSE"] = "Choisir"
+L["POINTS"] = "Points"
+L["NEXT_TAG"] = "Niveau %d · à prendre"
+L["BUILD_DONE_TAG"] = "Build terminé"
+L["PICK_HINT"] = "Clique pour suivre ce build"

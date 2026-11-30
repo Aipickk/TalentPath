@@ -57,3 +57,11 @@ L["TF_NO_BUILD"] = "No build chosen yet: click here to pick one."
 L["TF_MISSING"] = "%s is not on this talent tree. The game may have changed the tree: the highlight stops here."
 L["TF_TIP_NEXT"] = "Talent Path: next talent of your build"
 L["TF_TIP_PLAN"] = "Talent Path: %d rank(s) in your build"
+
+-- Window layout (1.5.0)
+L["RAIL_PATH"] = "My build"
+L["RAIL_CHOOSE"] = "Choose"
+L["POINTS"] = "Points"
+L["NEXT_TAG"] = "Level %d · take it now"
+L["BUILD_DONE_TAG"] = "Build complete"
+L["PICK_HINT"] = "Click to follow this build"

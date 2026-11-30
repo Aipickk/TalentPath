@@ -8,7 +8,7 @@ local L = ns.L
 local WIDTH, HEIGHT = 400, 600
 local PAD = 14
 local INNER = WIDTH - PAD * 2
-local ROW_HEIGHT = 26
+local ROW_HEIGHT = 24
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local LOGO = "Interface\\AddOns\\TalentPath\\Media\\Logo"
 ns.OPTIONS = { logo = LOGO, angle = 215,
@@ -105,31 +105,36 @@ local function HideTooltip()
     GameTooltip:Hide()
 end
 
-local function FlatButton(parent, width, height, label)
-    local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
-    b:SetSize(width, height)
-    Paint(b, C.tabOff, C.cardBorder)
-    b.label = Text(b, "GameFontNormal", C.gold)
-    b.label:SetPoint("CENTER")
-    b.label:SetText(label or "")
-    b:SetScript("OnEnter", function(self) self:SetBackdropColor(unpack(C.tabOn)) end)
-    b:SetScript("OnLeave", function(self)
-        if not self.selected then
-            self:SetBackdropColor(unpack(C.tabOff))
-        end
-    end)
-    return b
+local SHAPES = "Interface\\AddOns\\TalentPath\\Media\\Shapes\\"
+local RAIL = 64
+local MAIN_LEFT = RAIL + 12
+local MAIN_WIDTH = WIDTH - MAIN_LEFT - PAD
+local HEADER = 58
+local FOOTER = 54
+local NODE_X = 10
+
+local function Shape(parent, name, size, color, layer, sub)
+    local t = parent:CreateTexture(nil, layer or "ARTWORK", nil, sub or 0)
+    t:SetTexture(SHAPES .. name)
+    t:SetSize(size, size)
+    t:SetVertexColor(unpack(color))
+    return t
 end
 
-local function SetSelected(button, on)
-    button.selected = on
-    button:SetBackdropColor(unpack(on and C.tabOn or C.tabOff))
-    button:SetBackdropBorderColor(unpack(on and C.gold or C.cardBorder))
-    button.label:SetTextColor(unpack(on and C.gold or C.muted))
+local function Fill(parent, color, layer)
+    local t = parent:CreateTexture(nil, layer or "BACKGROUND")
+    t:SetColorTexture(unpack(color))
+    return t
+end
+
+local function Centered(t)
+    t:SetJustifyH("CENTER")
+    return t
 end
 
 ----------------------------------------------------------------------
--- Window shell
+-- Window shell: banner header, a column of pennant tabs on the left,
+-- the points bar along the bottom.
 ----------------------------------------------------------------------
 
 local function SavePosition()
@@ -154,6 +159,55 @@ function ns.ResetPosition()
     end
 end
 
+local TAB_ICONS = {
+    path = "Interface\\Icons\\INV_Misc_Book_11",
+    choose = "Interface\\Icons\\INV_Misc_Note_01",
+}
+
+local function RailTab(key, label)
+    local b = CreateFrame("Button", nil, frame)
+    b:SetSize(RAIL, 62)
+    b.key = key
+    b.bg = Fill(b, C.current)
+    b.bg:SetAllPoints()
+    b.bar = b:CreateTexture(nil, "ARTWORK")
+    b.bar:SetColorTexture(unpack(C.border))
+    b.bar:SetPoint("TOPLEFT")
+    b.bar:SetPoint("BOTTOMLEFT")
+    b.bar:SetWidth(3)
+    b.icon = Icon(b, 24)
+    b.icon:SetPoint("TOP", 1, -10)
+    b.icon.texture:SetTexture(TAB_ICONS[key])
+    b.label = Centered(Text(b, "GameFontHighlightSmall", C.muted))
+    b.label:SetPoint("TOP", b.icon, "BOTTOM", 0, -5)
+    b.label:SetWidth(RAIL - 4)
+    b.label:SetText(label)
+    b:SetScript("OnClick", function(self)
+        ns.SelectTab(self.key)
+    end)
+    b:SetScript("OnEnter", function(self)
+        if not self.selected then
+            self.bg:SetColorTexture(1, 1, 1, 0.05)
+            self.bg:Show()
+        end
+    end)
+    b:SetScript("OnLeave", function(self)
+        if not self.selected then
+            self.bg:Hide()
+        end
+    end)
+    return b
+end
+
+local function SetRailSelected(b, on)
+    b.selected = on
+    b.bg:SetColorTexture(unpack(C.current))
+    b.bg:SetShown(on)
+    b.bar:SetShown(on)
+    b.label:SetTextColor(unpack(on and C.gold or C.muted))
+    b.icon:SetAlpha(on and 1 or 0.6)
+end
+
 local function BuildShell()
     frame = CreateFrame("Frame", "TalentPathFrame", UIParent, "BackdropTemplate")
     frame:SetSize(WIDTH, HEIGHT)
@@ -171,62 +225,112 @@ local function BuildShell()
     end)
     frame:Hide()
 
-    local header = Box(frame, C.header, C.header)
-    header:SetPoint("TOPLEFT", 1, -1)
-    header:SetPoint("TOPRIGHT", -1, -1)
-    header:SetHeight(58)
+    -- Banner header: crest, title and the chosen build.
+    local header = CreateFrame("Frame", nil, frame)
+    header:SetPoint("TOPLEFT")
+    header:SetPoint("TOPRIGHT")
+    header:SetHeight(HEADER)
     local line = header:CreateTexture(nil, "ARTWORK")
-    line:SetPoint("BOTTOMLEFT")
-    line:SetPoint("BOTTOMRIGHT")
+    line:SetPoint("BOTTOMLEFT", 3, 0)
+    line:SetPoint("BOTTOMRIGHT", -3, 0)
     line:SetHeight(1)
     line:SetColorTexture(unpack(C.border))
 
-    local logo = header:CreateTexture(nil, "ARTWORK")
-    logo:SetSize(42, 42)
-    logo:SetPoint("LEFT", 10, 0)
-    logo:SetTexture(LOGO)
+    local crest = header:CreateTexture(nil, "ARTWORK")
+    crest:SetSize(38, 38)
+    crest:SetPoint("LEFT", 14, -2)
+    crest:SetTexture(LOGO)
 
     local title = Text(header, "GameFontNormalLarge", C.gold)
-    title:SetPoint("TOPLEFT", logo, "TOPRIGHT", 10, -4)
+    title:SetPoint("TOPLEFT", crest, "TOPRIGHT", 10, -3)
     title:SetText(L["TITLE"])
-    local subtitle = Text(header, "GameFontHighlightSmall", C.muted)
-    subtitle:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -4)
-    subtitle:SetText(L["SUBTITLE"])
+    ui.headerSub = Text(header, "GameFontHighlightSmall", C.muted)
+    ui.headerSub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -4)
+    ui.headerSub:SetPoint("RIGHT", header, "RIGHT", -34, 0)
+    ui.headerSub:SetText(L["SUBTITLE"])
 
     local close = CreateFrame("Button", nil, header, "UIPanelCloseButton")
-    close:SetPoint("TOPRIGHT", 2, 2)
+    close:SetPoint("TOPRIGHT", 0, -4)
     close:SetScript("OnClick", function()
         ns.HideWindow()
     end)
 
+    -- Pennant column.
+    local rail = CreateFrame("Frame", nil, frame)
+    rail:SetPoint("TOPLEFT", 3, -HEADER)
+    rail:SetPoint("BOTTOMLEFT", 3, FOOTER)
+    rail:SetWidth(RAIL)
+    local railBg = Fill(rail, { 0, 0, 0, 0.32 })
+    railBg:SetAllPoints()
+    local railLine = rail:CreateTexture(nil, "ARTWORK")
+    railLine:SetColorTexture(unpack(C.cardBorder))
+    railLine:SetPoint("TOPRIGHT")
+    railLine:SetPoint("BOTTOMRIGHT")
+    railLine:SetWidth(1)
+
     ui.tabs = {}
-    local tabWidth = (INNER - 6) / 2
-    local labels = { path = L["TAB_PATH"], choose = L["TAB_CHOOSE"] }
-    for i, key in ipairs({ "path", "choose" }) do
-        local tab = FlatButton(frame, tabWidth, 26, labels[key])
-        tab.key = key
-        tab:SetScript("OnClick", function(self)
-            ns.SelectTab(self.key)
-        end)
-        if i == 1 then
-            tab:SetPoint("TOPLEFT", header, "BOTTOMLEFT", PAD - 1, -12)
-        else
-            tab:SetPoint("LEFT", ui.tabs.path, "RIGHT", 6, 0)
-        end
-        ui.tabs[key] = tab
-    end
+    ui.tabs.path = RailTab("path", L["RAIL_PATH"])
+    ui.tabs.path:SetPoint("TOPLEFT", rail, "TOPLEFT", 0, -10)
+    ui.tabs.choose = RailTab("choose", L["RAIL_CHOOSE"])
+    ui.tabs.choose:SetPoint("TOPLEFT", ui.tabs.path, "BOTTOMLEFT", 0, -2)
 
     ui.pages = {}
     for _, key in ipairs({ "path", "choose" }) do
         local page = CreateFrame("Frame", nil, frame)
-        page:SetPoint("TOPLEFT", ui.tabs.path, "BOTTOMLEFT", 0, -10)
-        page:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -PAD, PAD)
+        page:SetPoint("TOPLEFT", frame, "TOPLEFT", MAIN_LEFT, -HEADER - 12)
+        page:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -PAD, FOOTER + 4)
         ui.pages[key] = page
     end
+
+    -- Points bar along the bottom.
+    local footer = CreateFrame("Frame", nil, frame)
+    footer:SetPoint("BOTTOMLEFT", 3, 3)
+    footer:SetPoint("BOTTOMRIGHT", -3, 3)
+    footer:SetHeight(FOOTER - 3)
+    footer:EnableMouse(true)
+    footer:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:AddLine(L["CREDIT"], 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    footer:SetScript("OnLeave", HideTooltip)
+    local fLine = footer:CreateTexture(nil, "ARTWORK")
+    fLine:SetColorTexture(unpack(C.cardBorder))
+    fLine:SetPoint("TOPLEFT")
+    fLine:SetPoint("TOPRIGHT")
+    fLine:SetHeight(1)
+    ui.pointsLabel = Text(footer, "GameFontHighlightSmall", C.muted)
+    ui.pointsLabel:SetPoint("TOPLEFT", 22, -12)
+    ui.pointsLabel:SetText(L["POINTS"])
+    ui.pointsValue = Text(footer, "GameFontHighlightSmall", C.text)
+    ui.pointsValue:SetPoint("TOPRIGHT", -24, -12)
+    ui.pointsValue:SetJustifyH("RIGHT")
+    local track = Fill(footer, { 0, 0, 0, 0.55 }, "ARTWORK")
+    track:SetPoint("LEFT", ui.pointsLabel, "RIGHT", 10, 0)
+    track:SetPoint("RIGHT", ui.pointsValue, "LEFT", -10, 0)
+    track:SetHeight(4)
+    ui.pointsTrack = track
+    ui.pointsFill = footer:CreateTexture(nil, "OVERLAY")
+    ui.pointsFill:SetColorTexture(unpack(C.border))
+    ui.pointsFill:SetPoint("TOPLEFT", track, "TOPLEFT")
+    ui.pointsFill:SetPoint("BOTTOMLEFT", track, "BOTTOMLEFT")
+end
+
+local function RefreshFooter()
+    local level = ns.PlayerLevel() or 1
+    local spent = math.max(0, math.min(ns.TOTAL_POINTS, level - ns.FIRST_TALENT_LEVEL + 1))
+    ui.pointsValue:SetText(spent .. " / " .. ns.TOTAL_POINTS)
+    local width = ui.pointsTrack:GetWidth() or 0
+    if width <= 0 then
+        width = 200
+    end
+    ui.pointsFill:SetWidth(math.max(0.001, width * spent / ns.TOTAL_POINTS))
+    ui.pointsFill:SetShown(spent > 0)
 end
 
 ----------------------------------------------------------------------
--- "My build" page
+-- "My build" page: the next talent in a medallion, then the march of
+-- levels along a line.
 ----------------------------------------------------------------------
 
 local function UpdateThumb()
@@ -250,91 +354,109 @@ local function ScrollTo(value)
     UpdateThumb()
 end
 
-local function OrderRow(parent, width)
+local function MarchRow(parent, width)
     local row = CreateFrame("Frame", nil, parent)
     row:SetSize(width, ROW_HEIGHT)
     row:EnableMouse(true)
 
     row.bg = row:CreateTexture(nil, "BACKGROUND")
-    row.bg:SetAllPoints()
-    row.bg:SetColorTexture(unpack(C.current))
+    row.bg:SetPoint("TOPLEFT", NODE_X + 10, 0)
+    row.bg:SetPoint("BOTTOMRIGHT")
+    row.bg:SetColorTexture(1, 1, 1, 0.05)
     row.bg:Hide()
 
-    row.level = Text(row, "GameFontHighlightSmall", C.muted)
-    row.level:SetPoint("LEFT", 6, 0)
-    row.level:SetWidth(52)
-
-    row.icon = Icon(row, 20)
-    row.icon:SetPoint("LEFT", 60, 0)
+    row.past = Shape(row, "Disc", 10, C.border)
+    row.past:SetPoint("CENTER", row, "LEFT", NODE_X, 0)
+    row.now = Shape(row, "Ring", 18, C.accent, "ARTWORK", 2)
+    row.now:SetPoint("CENTER", row, "LEFT", NODE_X, 0)
+    row.nowCore = Shape(row, "Disc", 12, C.bg, "ARTWORK", 1)
+    row.nowCore:SetPoint("CENTER", row, "LEFT", NODE_X, 0)
+    row.future = Shape(row, "RingThin", 11, C.cardBorder, "ARTWORK", 1)
+    row.future:SetPoint("CENTER", row, "LEFT", NODE_X, 0)
+    row.futureCore = Shape(row, "Disc", 8, C.bg)
+    row.futureCore:SetPoint("CENTER", row, "LEFT", NODE_X, 0)
 
     row.rank = Text(row, "GameFontHighlightSmall", C.muted)
-    row.rank:SetPoint("RIGHT", -6, 0)
+    row.rank:SetPoint("RIGHT", -8, 0)
     row.rank:SetJustifyH("RIGHT")
-
     row.name = Text(row, "GameFontHighlight", C.text)
-    row.name:SetPoint("LEFT", row.icon, "RIGHT", 8, 0)
+    row.name:SetPoint("LEFT", NODE_X + 14, 0)
     row.name:SetPoint("RIGHT", row.rank, "LEFT", -8, 0)
 
     row:SetScript("OnEnter", function(self)
-        if not self.isCurrent then
-            self.bg:SetColorTexture(1, 1, 1, 0.05)
-            self.bg:Show()
-        end
+        self.bg:Show()
         SpellTooltip(self)
     end)
     row:SetScript("OnLeave", function(self)
-        if not self.isCurrent then
-            self.bg:Hide()
-        end
+        self.bg:Hide()
         HideTooltip()
     end)
     return row
 end
 
+local function SetNode(row, state)
+    row.past:SetShown(state == "past")
+    row.now:SetShown(state == "now")
+    row.nowCore:SetShown(state == "now")
+    row.future:SetShown(state == "future")
+    row.futureCore:SetShown(state == "future")
+end
+
 local function BuildPathPage()
     local page = ui.pages.path
 
-    ui.message = Text(page, "GameFontHighlight", C.text, INNER - 8)
+    ui.message = Text(page, "GameFontHighlight", C.text, MAIN_WIDTH - 8)
     ui.message:SetPoint("TOPLEFT", 4, -4)
 
-    ui.buildLine = Text(page, "GameFontNormal", C.gold, INNER)
-    ui.buildLine:SetPoint("TOPLEFT", 2, -2)
+    -- Medallion.
+    ui.nextLabel = Centered(Text(page, "GameFontHighlightSmall", C.muted))
+    ui.nextLabel:SetPoint("TOP", 0, -2)
+    ui.nextLabel:SetWidth(MAIN_WIDTH)
 
-    ui.autoNote = Text(page, "GameFontHighlightSmall", C.muted, INNER - 4)
+    local medal = CreateFrame("Frame", nil, page)
+    medal:SetSize(80, 80)
+    medal:SetPoint("TOP", ui.nextLabel, "BOTTOM", 0, -10)
+    medal:EnableMouse(true)
+    medal:SetScript("OnEnter", SpellTooltip)
+    medal:SetScript("OnLeave", HideTooltip)
+    ui.medal = medal
+    local glow = Shape(medal, "Glow", 128, { C.accent[1], C.accent[2], C.accent[3], 0.35 }, "BACKGROUND")
+    glow:SetPoint("CENTER")
+    local base = Shape(medal, "Disc", 76, C.bg, "BORDER")
+    base:SetPoint("CENTER")
+    ui.medalIcon = medal:CreateTexture(nil, "ARTWORK")
+    ui.medalIcon:SetSize(58, 58)
+    ui.medalIcon:SetPoint("CENTER")
+    if ui.medalIcon.SetMask then
+        ui.medalIcon:SetMask("Interface\\CharacterFrame\\TempPortraitAlphaMask")
+    else
+        ui.medalIcon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    end
+    local ring = Shape(medal, "Ring", 80, C.border, "OVERLAY")
+    ring:SetPoint("CENTER")
+    local outer = Shape(medal, "RingThin", 90, C.cardBorder, "BORDER", -1)
+    outer:SetPoint("CENTER")
 
-    -- Card: next talent
-    local card = Box(page, C.card, C.cardBorder)
-    card:SetWidth(INNER)
-    card:SetHeight(78)
-    card:EnableMouse(true)
-    card:SetScript("OnEnter", SpellTooltip)
-    card:SetScript("OnLeave", HideTooltip)
-    ui.nextCard = card
+    ui.nextName = Centered(Text(page, "GameFontHighlightLarge", C.gold))
+    ui.nextName:SetPoint("TOP", medal, "BOTTOM", 0, -10)
+    ui.nextName:SetWidth(MAIN_WIDTH)
+    ui.nextDetail = Centered(Text(page, "GameFontHighlightSmall", C.muted))
+    ui.nextDetail:SetPoint("TOP", ui.nextName, "BOTTOM", 0, -5)
+    ui.nextDetail:SetWidth(MAIN_WIDTH)
 
-    ui.nextLabel = Text(card, "GameFontNormalSmall", C.gold)
-    ui.nextLabel:SetPoint("TOPLEFT", 10, -9)
-    ui.nextIcon = Icon(card, 40)
-    ui.nextIcon:SetPoint("TOPLEFT", 10, -27)
-    ui.nextName = Text(card, "GameFontHighlightLarge", C.text)
-    ui.nextName:SetPoint("TOPLEFT", ui.nextIcon, "TOPRIGHT", 10, -2)
-    ui.nextName:SetPoint("RIGHT", card, "RIGHT", -10, 0)
-    ui.nextDetail = Text(card, "GameFontHighlightSmall", C.muted)
-    ui.nextDetail:SetPoint("BOTTOMLEFT", ui.nextIcon, "BOTTOMRIGHT", 10, 2)
+    ui.done = Centered(Text(page, "GameFontHighlight", C.text, MAIN_WIDTH - 20))
+    ui.done:SetPoint("TOP", medal, "BOTTOM", 0, -10)
 
-    ui.done = Text(card, "GameFontHighlight", C.text, INNER - 20)
-    ui.done:SetPoint("LEFT", 10, 0)
+    ui.autoNote = Centered(Text(page, "GameFontHighlightSmall", C.muted, MAIN_WIDTH - 12))
 
-    -- Full order list
-    ui.orderHeader = Text(page, "GameFontNormalSmall", C.gold)
-    ui.orderHeader:SetText(L["ORDER_HEADER"])
+    -- The march of levels.
+    local march = CreateFrame("Frame", nil, page)
+    march:SetPoint("BOTTOMRIGHT", 0, 0)
+    ui.march = march
 
-    local list = Box(page, C.card, C.cardBorder)
-    list:SetPoint("BOTTOMRIGHT", 0, 18)
-    ui.orderBox = list
-
-    local scroll = CreateFrame("ScrollFrame", nil, list)
-    scroll:SetPoint("TOPLEFT", 4, -4)
-    scroll:SetPoint("BOTTOMRIGHT", -10, 4)
+    local scroll = CreateFrame("ScrollFrame", nil, march)
+    scroll:SetPoint("TOPLEFT", 0, 0)
+    scroll:SetPoint("BOTTOMRIGHT", -8, 0)
     scroll:EnableMouseWheel(true)
     scroll:SetScript("OnMouseWheel", function(self, delta)
         ScrollTo(self:GetVerticalScroll() - delta * ROW_HEIGHT * 3)
@@ -342,113 +464,115 @@ local function BuildPathPage()
     ui.scroll = scroll
 
     local child = CreateFrame("Frame", nil, scroll)
-    child:SetSize(INNER - 18, ns.TOTAL_POINTS * ROW_HEIGHT)
+    child:SetSize(MAIN_WIDTH - 10, ns.TOTAL_POINTS * ROW_HEIGHT)
     scroll:SetScrollChild(child)
     ui.scrollChild = child
 
-    ui.thumb = list:CreateTexture(nil, "OVERLAY")
+    local spine = child:CreateTexture(nil, "BACKGROUND")
+    spine:SetColorTexture(unpack(C.cardBorder))
+    spine:SetWidth(2)
+    spine:SetPoint("TOP", child, "TOPLEFT", NODE_X, -ROW_HEIGHT / 2)
+    spine:SetPoint("BOTTOM", child, "BOTTOMLEFT", NODE_X, ROW_HEIGHT / 2)
+    ui.spineDone = child:CreateTexture(nil, "BACKGROUND", nil, 1)
+    ui.spineDone:SetColorTexture(unpack(C.border))
+    ui.spineDone:SetWidth(2)
+    ui.spineDone:SetPoint("TOP", child, "TOPLEFT", NODE_X, -ROW_HEIGHT / 2)
+
+    ui.thumb = march:CreateTexture(nil, "OVERLAY")
     ui.thumb:SetWidth(3)
     ui.thumb:SetColorTexture(unpack(C.accent))
 
     ui.rows = {}
     for i = 1, ns.TOTAL_POINTS do
-        local row = OrderRow(child, INNER - 18)
+        local row = MarchRow(child, MAIN_WIDTH - 10)
         row:SetPoint("TOPLEFT", 0, -(i - 1) * ROW_HEIGHT)
         ui.rows[i] = row
     end
-
-    ui.credit = Text(page, "GameFontDisableSmall", C.muted, INNER)
-    ui.credit:SetPoint("BOTTOMLEFT", 2, 2)
-    ui.credit:SetText(L["CREDIT"])
 end
 
 local function RefreshPathPage()
     local build, classFile = ns.GetSelectedBuild()
     local hasData = ns.BUILDS[classFile] ~= nil
+    local medalParts = { ui.nextLabel, ui.medal, ui.nextName, ui.nextDetail }
 
     if not build then
+        ui.headerSub:SetText(L["SUBTITLE"])
         ui.message:SetText(hasData and L["NO_BUILD"] or L["NO_CLASS"])
         ui.message:Show()
-        for _, w in ipairs({ ui.buildLine, ui.autoNote, ui.nextCard, ui.orderHeader, ui.orderBox }) do
-            w:Hide()
-        end
+        for _, w in ipairs(medalParts) do w:Hide() end
+        for _, w in ipairs({ ui.done, ui.autoNote, ui.march }) do w:Hide() end
         return
     end
     ui.message:Hide()
-
-    ui.buildLine:SetText(string.format(L["BUILD_LINE"], ns.SpecName(classFile, build.spec), ns.BuildName(build)))
-    ui.buildLine:Show()
-
-    -- Stack: build line, optional auto note, next card, order header, list.
-    local anchor, gap = ui.buildLine, 8
-    if build.auto then
-        ui.autoNote:SetText(L["AUTO_NOTE"])
-        ui.autoNote:ClearAllPoints()
-        ui.autoNote:SetPoint("TOPLEFT", ui.buildLine, "BOTTOMLEFT", 0, -6)
-        ui.autoNote:Show()
-        anchor = ui.autoNote
-    else
-        ui.autoNote:Hide()
-    end
-    ui.nextCard:ClearAllPoints()
-    ui.nextCard:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", -2, -gap)
-    ui.nextCard:Show()
-    ui.orderHeader:ClearAllPoints()
-    ui.orderHeader:SetPoint("TOPLEFT", ui.nextCard, "BOTTOMLEFT", 2, -12)
-    ui.orderHeader:Show()
-    ui.orderBox:ClearAllPoints()
-    ui.orderBox:SetPoint("TOPLEFT", ui.orderHeader, "BOTTOMLEFT", -2, -6)
-    ui.orderBox:SetPoint("BOTTOMRIGHT", ui.pages.path, "BOTTOMRIGHT", 0, 18)
-    ui.orderBox:Show()
+    ui.headerSub:SetText(string.format(L["BUILD_LINE"], ns.SpecName(classFile, build.spec), ns.BuildName(build)))
 
     local level = ns.PlayerLevel()
     local nextLevel = ns.NextLevel(level)
     local pick = nextLevel and ns.PickForLevel(build, nextLevel)
 
+    ui.medal:Show()
+    local below
     if pick then
         ui.done:Hide()
-        ui.nextLabel:SetText(string.format(L["NEXT_LABEL"], nextLevel))
-        ui.nextIcon.texture:SetTexture(ns.GetSpellIcon(pick.spell) or QUESTION)
+        ui.nextLabel:SetText(string.format(L["NEXT_TAG"], nextLevel))
+        ui.medalIcon:SetTexture(ns.GetSpellIcon(pick.spell) or QUESTION)
         ui.nextName:SetText(ns.GetSpellName(pick.spell))
-        ui.nextDetail:SetText(string.format(L["RANK"], pick.rank) .. "  ·  " ..
-            string.format(L["TREE"], ns.TreeName(classFile, pick.tree)))
-        ui.nextCard.spell = pick.spell
-        for _, w in ipairs({ ui.nextLabel, ui.nextIcon, ui.nextName, ui.nextDetail }) do
-            w:Show()
-        end
+        ui.nextDetail:SetText(string.format(L["TREE"], ns.TreeName(classFile, pick.tree)) .. "  ·  " ..
+            string.format(L["RANK"], pick.rank))
+        ui.medal.spell = pick.spell
+        for _, w in ipairs(medalParts) do w:Show() end
+        below = ui.nextDetail
     else
-        for _, w in ipairs({ ui.nextLabel, ui.nextIcon, ui.nextName, ui.nextDetail }) do
-            w:Hide()
-        end
-        ui.nextCard.spell = nil
+        ui.nextLabel:SetText(L["BUILD_DONE_TAG"])
+        ui.nextLabel:Show()
+        ui.medalIcon:SetTexture(LOGO)
+        ui.medal.spell = nil
+        ui.nextName:Hide()
+        ui.nextDetail:Hide()
         ui.done:SetText(L["DONE"])
         ui.done:Show()
+        below = ui.done
     end
+
+    if build.auto then
+        ui.autoNote:SetText(L["AUTO_NOTE"])
+        ui.autoNote:ClearAllPoints()
+        ui.autoNote:SetPoint("TOP", below, "BOTTOM", 0, -6)
+        ui.autoNote:Show()
+        below = ui.autoNote
+    else
+        ui.autoNote:Hide()
+    end
+    ui.march:ClearAllPoints()
+    ui.march:SetPoint("TOP", below, "BOTTOM", 0, -12)
+    ui.march:SetPoint("LEFT", ui.pages.path, "LEFT", 0, 0)
+    ui.march:SetPoint("BOTTOMRIGHT", ui.pages.path, "BOTTOMRIGHT", 0, 0)
+    ui.march:Show()
 
     local picks = ns.GetPicks(build)
     local currentIndex = nextLevel and (nextLevel - ns.FIRST_TALENT_LEVEL + 1) or (ns.TOTAL_POINTS + 1)
     for i, row in ipairs(ui.rows) do
         local p = picks[i]
         if p then
-            row.level:SetText(string.format(L["LEVEL_SHORT"], ns.FIRST_TALENT_LEVEL + i - 1))
-            row.icon.texture:SetTexture(ns.GetSpellIcon(p.spell) or QUESTION)
-            row.name:SetText(ns.GetSpellName(p.spell))
+            row.name:SetText((ns.FIRST_TALENT_LEVEL + i - 1) .. "  ·  " .. ns.GetSpellName(p.spell))
             row.rank:SetText(string.format(L["RANK"], p.rank))
             row.spell = p.spell
-            row.isCurrent = (i == currentIndex)
-            row.bg:SetColorTexture(unpack(C.current))
-            row.bg:SetShown(row.isCurrent)
-            row:SetAlpha(i < currentIndex and 0.45 or 1)
-            row.name:SetTextColor(unpack(row.isCurrent and C.gold or C.text))
+            local state = (i < currentIndex and "past") or (i == currentIndex and "now") or "future"
+            SetNode(row, state)
+            row:SetAlpha(state == "past" and 0.55 or 1)
+            row.name:SetTextColor(unpack(state == "now" and C.gold or C.text))
             row:Show()
         else
             row:Hide()
         end
     end
+    local doneRows = math.min(currentIndex, ns.TOTAL_POINTS) - 1
+    ui.spineDone:SetHeight(math.max(0.001, doneRows * ROW_HEIGHT))
+    ui.spineDone:SetShown(doneRows > 0)
 
     -- Keep the next point in view, a few rows from the top. Sizes are only
     -- final after layout, so scroll again on the next frame.
-    local target = (currentIndex - 4) * ROW_HEIGHT
+    local target = (currentIndex - 3) * ROW_HEIGHT
     ScrollTo(target)
     C_Timer.After(0, function()
         ScrollTo(target)
@@ -456,15 +580,62 @@ local function RefreshPathPage()
 end
 
 ----------------------------------------------------------------------
--- "Choose a build" page
+-- "Choose a build" page: specializations as pennants, builds as stops
+-- on a line, the chosen one filled in.
 ----------------------------------------------------------------------
 
 local MAX_BUILDS = 8
 
+local function Pennant(parent, width)
+    local b = CreateFrame("Button", nil, parent)
+    b:SetSize(width, 34)
+    b.bg = Fill(b, C.tabOff)
+    b.bg:SetAllPoints()
+    b.bar = b:CreateTexture(nil, "ARTWORK")
+    b.bar:SetColorTexture(unpack(C.border))
+    b.bar:SetPoint("BOTTOMLEFT")
+    b.bar:SetPoint("BOTTOMRIGHT")
+    b.bar:SetHeight(3)
+    b.label = Centered(Text(b, "GameFontNormalSmall", C.muted))
+    b.label:SetPoint("CENTER", 0, 1)
+    b.label:SetWidth(width - 6)
+    b:SetScript("OnEnter", function(self) if not self.selected then self.bg:SetColorTexture(1, 1, 1, 0.06) end end)
+    b:SetScript("OnLeave", function(self) if not self.selected then self.bg:SetColorTexture(unpack(C.tabOff)) end end)
+    return b
+end
+
+local function SetPennant(b, on)
+    b.selected = on
+    b.bg:SetColorTexture(unpack(on and C.tabOn or C.tabOff))
+    b.bar:SetShown(on)
+    b.label:SetTextColor(unpack(on and C.gold or C.muted))
+end
+
+local function BuildStop(parent, width)
+    local b = CreateFrame("Button", nil, parent)
+    b:SetSize(width, 36)
+    b.hover = Fill(b, { 1, 1, 1, 0.05 })
+    b.hover:SetPoint("TOPLEFT", NODE_X + 10, 0)
+    b.hover:SetPoint("BOTTOMRIGHT")
+    b.hover:Hide()
+    b.ring = Shape(b, "RingThin", 14, C.border, "ARTWORK", 1)
+    b.ring:SetPoint("CENTER", b, "LEFT", NODE_X, 0)
+    b.dot = Shape(b, "Disc", 8, C.accent, "ARTWORK", 2)
+    b.dot:SetPoint("CENTER", b, "LEFT", NODE_X, 0)
+    b.label = Text(b, "GameFontHighlight", C.text)
+    b.label:SetPoint("TOPLEFT", NODE_X + 16, -5)
+    b.label:SetPoint("RIGHT", -8, 0)
+    b.tag = Text(b, "GameFontHighlightSmall", C.muted)
+    b.tag:SetPoint("TOPLEFT", b.label, "BOTTOMLEFT", 0, -2)
+    b:SetScript("OnEnter", function(self) self.hover:Show() end)
+    b:SetScript("OnLeave", function(self) self.hover:Hide() end)
+    return b
+end
+
 local function BuildChoosePage()
     local page = ui.pages.choose
 
-    ui.chooseMessage = Text(page, "GameFontHighlight", C.text, INNER - 8)
+    ui.chooseMessage = Text(page, "GameFontHighlight", C.text, MAIN_WIDTH - 8)
     ui.chooseMessage:SetPoint("TOPLEFT", 4, -4)
 
     ui.specLabel = Text(page, "GameFontNormalSmall", C.gold)
@@ -472,13 +643,13 @@ local function BuildChoosePage()
     ui.specLabel:SetText(L["CHOOSE_SPEC"])
 
     ui.specButtons = {}
-    local specWidth = (INNER - 12) / 3
+    local specWidth = (MAIN_WIDTH - 8) / 3
     for i = 1, 3 do
-        local b = FlatButton(page, specWidth, 28)
+        local b = Pennant(page, specWidth)
         if i == 1 then
-            b:SetPoint("TOPLEFT", ui.specLabel, "BOTTOMLEFT", -2, -6)
+            b:SetPoint("TOPLEFT", ui.specLabel, "BOTTOMLEFT", -2, -8)
         else
-            b:SetPoint("LEFT", ui.specButtons[i - 1], "RIGHT", 6, 0)
+            b:SetPoint("LEFT", ui.specButtons[i - 1], "RIGHT", 4, 0)
         end
         b:SetScript("OnClick", function(self)
             ui.chooseSpec = self.spec
@@ -488,21 +659,20 @@ local function BuildChoosePage()
     end
 
     ui.buildLabel = Text(page, "GameFontNormalSmall", C.gold)
-    ui.buildLabel:SetPoint("TOPLEFT", ui.specButtons[1], "BOTTOMLEFT", 2, -16)
+    ui.buildLabel:SetPoint("TOPLEFT", ui.specButtons[1], "BOTTOMLEFT", 2, -18)
     ui.buildLabel:SetText(L["CHOOSE_BUILD"])
+
+    ui.buildSpine = page:CreateTexture(nil, "BACKGROUND")
+    ui.buildSpine:SetColorTexture(unpack(C.cardBorder))
+    ui.buildSpine:SetWidth(2)
 
     ui.buildButtons = {}
     for i = 1, MAX_BUILDS do
-        local b = FlatButton(page, INNER, 30)
-        b.label:ClearAllPoints()
-        b.label:SetPoint("LEFT", 12, 0)
-        b.tag = Text(b, "GameFontHighlightSmall", C.muted)
-        b.tag:SetPoint("RIGHT", -12, 0)
-        b.tag:SetJustifyH("RIGHT")
+        local b = BuildStop(page, MAIN_WIDTH)
         if i == 1 then
-            b:SetPoint("TOPLEFT", ui.buildLabel, "BOTTOMLEFT", -2, -6)
+            b:SetPoint("TOPLEFT", ui.buildLabel, "BOTTOMLEFT", -2, -8)
         else
-            b:SetPoint("TOPLEFT", ui.buildButtons[i - 1], "BOTTOMLEFT", 0, -6)
+            b:SetPoint("TOPLEFT", ui.buildButtons[i - 1], "BOTTOMLEFT", 0, -2)
         end
         b:SetScript("OnClick", function(self)
             ns.SelectBuild(self.index)
@@ -519,6 +689,7 @@ local function RefreshChoosePage()
         ui.chooseMessage:Show()
         ui.specLabel:Hide()
         ui.buildLabel:Hide()
+        ui.buildSpine:Hide()
         for _, b in ipairs(ui.specButtons) do b:Hide() end
         for _, b in ipairs(ui.buildButtons) do b:Hide() end
         return
@@ -536,29 +707,40 @@ local function RefreshChoosePage()
         local spec = info.specs[i]
         b.spec = spec
         b.label:SetText(ns.SpecName(classFile, spec))
-        SetSelected(b, spec == ui.chooseSpec)
+        SetPennant(b, spec == ui.chooseSpec)
         b:Show()
     end
 
     local list = ns.BuildsForSpec(classFile, ui.chooseSpec)
+    local last
     for i, b in ipairs(ui.buildButtons) do
         local entry = list[i]
         if entry then
             b.index = entry.index
             b.label:SetText(ns.BuildName(entry.build))
             local isSelected = ns.charDB.buildIndex == entry.index
-            SetSelected(b, isSelected)
+            b.dot:SetShown(isSelected)
+            b.label:SetTextColor(unpack(isSelected and C.gold or C.text))
             if isSelected then
                 b.tag:SetText(L["SELECTED"])
-                b.tag:SetTextColor(unpack(C.gold))
+                b.tag:SetTextColor(unpack(C.accent))
             else
-                b.tag:SetText(entry.build.auto and L["AUTO_TAG"] or "")
+                b.tag:SetText(entry.build.auto and L["AUTO_TAG"] or L["PICK_HINT"])
                 b.tag:SetTextColor(unpack(C.muted))
             end
             b:Show()
+            last = b
         else
             b:Hide()
         end
+    end
+    ui.buildSpine:ClearAllPoints()
+    if last then
+        ui.buildSpine:SetPoint("TOP", ui.buildButtons[1], "LEFT", NODE_X, 0)
+        ui.buildSpine:SetPoint("BOTTOM", last, "LEFT", NODE_X, 0)
+        ui.buildSpine:Show()
+    else
+        ui.buildSpine:Hide()
     end
 end
 
@@ -639,7 +821,7 @@ function ns.SelectTab(key)
     ns.db.tab = key
     for tabKey, tab in pairs(ui.tabs) do
         local on = tabKey == key
-        SetSelected(tab, on)
+        SetRailSelected(tab, on)
         ui.pages[tabKey]:SetShown(on)
     end
     ns.Refresh()
@@ -692,6 +874,7 @@ function ns.Refresh()
     if not frame or not frame:IsShown() then
         return
     end
+    RefreshFooter()
     if ns.db.tab == "choose" then
         RefreshChoosePage()
     else

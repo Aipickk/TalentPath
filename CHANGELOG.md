@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- New layout: the tabs are now pennants in a column on the left, the next talent sits in a round medallion, and the levels to come follow a line that shows what is done, what to take now and what is next.
+- The chosen build is shown in the header, and the points earned so far run along the bottom of the window (the build credits are in its tooltip).
+- Choose a build: specializations as pennants, builds as stops on a line, the selected one filled in.
+
 ## 1.4.0
 
 - New look, "Faction banner": red and black for the Horde, blue and gold for the Alliance, with a banner band along the top. The window picks your character's faction by itself.
@@ -38,6 +44,12 @@
 ---
 
 # Journal des modifications
+
+## 1.5.0
+
+- Nouvelle mise en forme : les onglets deviennent des fanions dans une colonne à gauche, le prochain talent trône dans un médaillon rond, et les niveaux à venir suivent une ligne qui montre ce qui est fait, ce qu'il faut prendre maintenant et la suite.
+- Le build choisi s'affiche dans l'en-tête, et les points gagnés s'affichent en bas de la fenêtre (la source des builds est dans son infobulle).
+- Choisir un build : les spécialisations en fanions, les builds comme des étapes sur une ligne, celui choisi est rempli.
 
 ## 1.4.0
 
