@@ -599,6 +599,9 @@ local function Pennant(parent, width)
     b.label = Centered(Text(b, "GameFontNormalSmall", C.muted))
     b.label:SetPoint("CENTER", 0, 1)
     b.label:SetWidth(width - 6)
+    -- Long names ("Beast Mastery") go on two lines instead of being cut.
+    b.label:SetWordWrap(true)
+    b.label:SetMaxLines(2)
     b:SetScript("OnEnter", function(self) if not self.selected then self.bg:SetColorTexture(1, 1, 1, 0.06) end end)
     b:SetScript("OnLeave", function(self) if not self.selected then self.bg:SetColorTexture(unpack(C.tabOff)) end end)
     return b

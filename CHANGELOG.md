@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2
+
+- Choose tab: long specialisation names ("Beast Mastery", "Maîtrise des bêtes") go on two lines instead of being cut.
+
 ## 1.5.1
 
 - Holy Priest: the raid and dungeon builds follow Wowhead's guide as updated on 28 November 2026.
@@ -49,6 +53,10 @@
 ---
 
 # Journal des modifications
+
+## 1.5.2
+
+- Onglet Choisir : les noms de spécialisation longs (« Maîtrise des bêtes ») passent sur deux lignes au lieu d'être coupés.
 
 ## 1.5.1
 
