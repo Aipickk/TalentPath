@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+
+- New: the game's talent window highlights the next talent of your build. A gold frame pulses on it with a "+1" badge when a point is waiting, and stays quiet with the level when none is.
+- The highlight follows the points you add before you click Apply, and counts the points you spent outside the build.
+- New bar under the talent window: next talent, rank, tree and points to spend. Click it to open Talent Path.
+- Talents of your build get a line in their tooltip.
+- If a talent of the build is not on the tree, the highlight stops there and says so instead of guessing.
+- New setting on the Options > AddOns page and new command `/tpath glow` to turn the highlight on or off.
+
 ## 1.2.0
 
 - New: a short chime plays with the level-up reminder (the addon's own sound, played on the Master channel).
@@ -24,6 +33,15 @@
 ---
 
 # Journal des modifications
+
+## 1.3.0
+
+- Nouveau : la fenêtre des talents du jeu met en surbrillance le prochain talent de ton build. Un cadre doré pulse dessus avec un badge « +1 » quand un point t'attend, et reste discret avec le niveau quand il n'y en a pas.
+- La surbrillance suit les points que tu ajoutes avant de cliquer sur Appliquer, et compte les points dépensés hors du build.
+- Nouvelle barre sous la fenêtre des talents : prochain talent, rang, arbre et points à dépenser. Clique dessus pour ouvrir Chemin de talents.
+- Les talents de ton build ont une ligne dans leur infobulle.
+- Si un talent du build n'est pas dans l'arbre, la surbrillance s'arrête là et le signale au lieu de deviner.
+- Nouveau réglage sur la page Options > AddOns et nouvelle commande `/chemin surbrillance` pour activer ou couper la surbrillance.
 
 ## 1.2.0
 

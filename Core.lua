@@ -137,6 +137,9 @@ local function InitDB()
     if TalentPathDB.sound == nil then
         TalentPathDB.sound = true
     end
+    if TalentPathDB.highlight == nil then
+        TalentPathDB.highlight = true
+    end
     if TalentPathDB.volume == nil then
         TalentPathDB.volume = 70
     end
@@ -239,6 +242,9 @@ SlashCmdList["TALENTPATH"] = function(msg)
         ns.db.sound = not ns.db.sound
         ns.Print(ns.db.sound and L["SOUND_ON"] or L["SOUND_OFF"])
         ns.PlayReminderSound()
+    elseif msg == "glow" or msg == "surbrillance" then
+        ns.SetHighlight(ns.db.highlight == false)
+        ns.Print(ns.db.highlight and L["HIGHLIGHT_ON"] or L["HIGHLIGHT_OFF"])
     elseif msg == "reset" then
         ns.ResetPosition()
         ns.Print(L["RESET_DONE"])

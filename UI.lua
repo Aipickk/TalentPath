@@ -15,6 +15,7 @@ ns.OPTIONS = { logo = LOGO, angle = 215,
     checks = {
         { "OPT_CHAT", function() return ns.db.chat end, function(v) ns.db.chat = v end },
         { "OPT_SOUND", function() return ns.db.sound end, function(v) ns.db.sound = v end },
+        { "OPT_HIGHLIGHT", function() return ns.db.highlight ~= false end, function(v) ns.SetHighlight(v) end },
     },
     steppers = {
         { "OPT_VOLUME", function() return (ns.db.volume or 70) .. " %" end,
