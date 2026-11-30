@@ -35,6 +35,10 @@ The builds and their level-by-level order come from Wowhead's WoW Forever class 
 - Talent Path has its own page in the game menu: Options > AddOns > Talent Path. It has checkboxes for the chat message, the sound and the highlight in the talent window, and the sound volume with a Test button.
 - To hide or show the minimap button: the checkbox on that page, or `/tpath minimap`.
 
+## Fonts
+
+The window uses Cinzel and Inter, under the SIL Open Font License (license files in Media/Fonts).
+
 ---
 
 # Chemin de talents
@@ -59,3 +63,7 @@ Les builds viennent des guides de classe Wowhead pour WoW Forever (novembre 2026
 - Un bouton se trouve autour de la minicarte : clic gauche pour ouvrir ou fermer la fenêtre, clic droit pour les réglages, et tu peux le faire glisser autour de la minicarte.
 - Chemin de talents a sa propre page dans le menu du jeu : Options > AddOns > Chemin de talents. Elle contient les cases du message dans la discussion, du son et de la surbrillance dans la fenêtre des talents, et le volume du son avec un bouton Tester.
 - Pour cacher ou afficher le bouton de la minicarte : la case de cette page, ou `/chemin minicarte`.
+
+## Polices
+
+La fenêtre utilise Cinzel et Inter, sous licence SIL Open Font License (fichiers de licence dans Media/Fonts).

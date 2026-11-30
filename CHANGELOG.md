@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- New look, "Faction banner": red and black for the Horde, blue and gold for the Alliance, with a banner band along the top. The window picks your character's faction by itself.
+- New fonts: Cinzel for titles and Inter for text (SIL Open Font License, in Media\Fonts). If the game can't load them, it keeps its own font.
+
 ## 1.3.0
 
 - New: the game's talent window highlights the next talent of your build. A gold frame pulses on it with a "+1" badge when a point is waiting, and stays quiet with the level when none is.
@@ -33,6 +38,11 @@
 ---
 
 # Journal des modifications
+
+## 1.4.0
+
+- Nouvelle apparence, « Bannière de faction » : rouge et noir pour la Horde, bleu et or pour l'Alliance, avec un bandeau de bannière en haut. La fenêtre prend toute seule la faction de ton personnage.
+- Nouvelles polices : Cinzel pour les titres et Inter pour le texte (licence SIL Open Font License, dans Media\Fonts). Si le jeu ne peut pas les charger, il garde sa propre police.
 
 ## 1.3.0
 

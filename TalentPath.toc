@@ -4,7 +4,7 @@
 ## Notes: Pick a talent build for your spec and get told which talent to take at every level.
 ## Notes-frFR: Choisis un build pour ta spécialisation et sache quel talent prendre à chaque niveau.
 ## Author: Aipickk
-## Version: 1.3.0
+## Version: 1.4.0
 ## Category: Leveling
 ## Category-frFR: Montée de niveau
 ## IconTexture: Interface\AddOns\TalentPath\Media\Logo
@@ -17,6 +17,7 @@ Locales\frFR.lua
 Data\Classes.lua
 Data\Builds.lua
 Core.lua
+Theme.lua
 UI.lua
 TalentFrame.lua
 Options.lua
