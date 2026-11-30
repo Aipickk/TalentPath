@@ -640,9 +640,25 @@ function ns.SelectTab(key)
     ns.Refresh()
 end
 
+-- The game's talent window sits on a higher layer than ordinary windows:
+-- while it is open, Talent Path moves up one layer so it opens on top.
+function ns.UpdateWindowLayer()
+    if not frame then
+        return
+    end
+    local talents = PlayerSpellsFrame
+    if talents and talents:IsShown() then
+        frame:SetFrameStrata("DIALOG")
+    else
+        frame:SetFrameStrata("MEDIUM")
+    end
+    frame:Raise()
+end
+
 function ns.ShowWindow(tab)
     ns.CreateUI()
     ns.db.shown = true
+    ns.UpdateWindowLayer()
     frame:Show()
     local key = tab or ns.db.tab or "path"
     -- With no build chosen yet, start on the build picker.

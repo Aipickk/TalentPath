@@ -393,6 +393,12 @@ local function Hook()
         StopTicker()
         Clear()
     end)
+    -- Talent Path's window goes back to its usual layer when the spellbook closes.
+    PlayerSpellsFrame:HookScript("OnHide", function()
+        if ns.UpdateWindowLayer then
+            ns.UpdateWindowLayer()
+        end
+    end)
     if EventRegistry and EventRegistry.RegisterCallback then
         EventRegistry:RegisterCallback("TalentDisplay.TooltipCreated", AddTooltipLine, ns)
     end
