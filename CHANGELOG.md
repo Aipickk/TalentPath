@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1
+
+- Holy Priest: the raid and dungeon builds follow Wowhead's guide as updated on 28 November 2026.
+- Frost Mage: the second dungeon build follows Wowhead's guide as updated on 29 November 2026 (its last points change), and the guide's new third dungeon build is added (106 builds in all).
+
 ## 1.5.0
 
 - New layout: the tabs are now pennants in a column on the left, the next talent sits in a round medallion, and the levels to come follow a line that shows what is done, what to take now and what is next.
@@ -44,6 +49,11 @@
 ---
 
 # Journal des modifications
+
+## 1.5.1
+
+- Prêtre Sacré : les builds raid et donjon suivent le guide Wowhead mis à jour le 28 novembre 2026.
+- Mage Givre : le deuxième build donjon suit le guide Wowhead mis à jour le 29 novembre 2026 (ses derniers points changent), et le nouveau troisième build donjon du guide est ajouté (106 builds en tout).
 
 ## 1.5.0
 

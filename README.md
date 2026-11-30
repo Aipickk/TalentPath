@@ -4,7 +4,7 @@
 
 ## Features
 
-- 105 builds for all 9 classes and all 27 specializations: raid, dungeon, PvP, and leveling builds where available.
+- 106 builds for all 9 classes and all 27 specializations: raid, dungeon, PvP, and leveling builds where available.
 - A reminder pops up at every level with the exact talent, its rank and its tree. Click it to open the full plan.
 - A short chime plays with the reminder (the addon's own sound). You can turn it off and set its volume from 10 to 100 % in the settings, or use `/tpath sound`.
 - "My build" tab: your next talent in large, and the full order from level 10 to 60, with the points you have already passed dimmed.
@@ -45,7 +45,7 @@ The window uses Cinzel and Inter, under the SIL Open Font License (license files
 
 **Pour World of Warcraft: Forever.** Choisis un build pour ta spécialisation, et Chemin de talents te dit quel talent prendre à chaque niveau, du niveau 10 au niveau 60.
 
-- 105 builds pour les 9 classes et les 27 spécialisations : raid, donjon, PvP et montée de niveau quand ils existent.
+- 106 builds pour les 9 classes et les 27 spécialisations : raid, donjon, PvP et montée de niveau quand ils existent.
 - Un rappel apparaît à chaque niveau avec le talent exact, son rang et son arbre.
 - Un petit carillon accompagne le rappel (le son de l'addon). Tu peux le couper et régler son volume de 10 à 100 % dans les réglages, ou utiliser `/chemin son`.
 - Onglet « Mon build » : ton prochain talent et l'ordre complet du niveau 10 au niveau 60.
