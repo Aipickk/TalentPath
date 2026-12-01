@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.4
+
+- Feral Druid: the two leveling and open world builds and the second raid and dungeon build follow Wowhead's tank guide as updated on 30 November 2026 (a few points move).
+- Feral Druid: new "PvP tri-spec" build from the same guide (107 builds in all).
+- Frost Mage: the second and third dungeon builds take the names the guide now gives them, "AoE farm" and "Solo". Their talents don't change.
+
 ## 1.5.3
 
 - The window now sits above the game's unit frames and other buttons, which no longer show through it.
@@ -57,6 +63,12 @@
 ---
 
 # Journal des modifications
+
+## 1.5.4
+
+- Druide Farouche : les deux builds de montée de niveau et monde ouvert et le deuxième build raid et donjon suivent le guide tank de Wowhead mis à jour le 30 novembre 2026 (quelques points changent de place).
+- Druide Farouche : nouveau build « PvP trois arbres » tiré du même guide (107 builds en tout).
+- Mage Givre : les deuxième et troisième builds de donjon prennent les noms que leur donne maintenant le guide, « Farm de zone (AoE) » et « Solo ». Leurs talents ne changent pas.
 
 ## 1.5.3
 
