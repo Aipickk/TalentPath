@@ -203,6 +203,10 @@ ns.BUILDS = {
           picks = "2:17917*2,2:17788*5,2:18119*5,2:17959*5,2:17877,2:18135*3,2:17927*3,2:1293817,2:1225228,2:412751*3,2:426316*5,2:412758,1:18697*5,1:1235316*2,1:18731*3,1:1225214*2,1:18788,1:18709*2,1:18708" },
         { spec = "destruction", en = "PvP: Curse of Exhaustion / Destruction", fr = "PvP : Malédiction d'épuisement / Destruction", auto = true,
           picks = "2:17917*2,2:17788*5,2:1225220,2:18119*5,2:17959*5,2:17877,2:17927*3,2:1293817,2:1225228,2:412751*3,2:426316*5,2:412758,0:18182*2,0:18174*2,0:17810*5,0:18218*2,0:18288,0:427712*3,0:18094*2,0:18223" },
+        { spec = "destruction", en = "Raid: Sayaad, no Demonology", fr = "Raid : Sayaad sans Démonologie", auto = true, noteEn = "Just as strong, Affliction instead", noteFr = "Aussi fort, Affliction à la place",
+          picks = "2:17788*5,2:17778*3,2:18119*5,2:17959*5,2:17877,2:17927*3,2:1293817,2:1225228,2:412751*3,2:426316*5,2:412758,0:18182*2,0:18174*5,0:17810*5,0:427712*3,0:1310949*3" },
+        { spec = "destruction", en = "PvP: Soul Link, range version", fr = "PvP : Lien spirituel, version portée", auto = true, noteEn = "More range, instant Corruption", noteFr = "Plus de portée, Corruption instantanée",
+          picks = "2:17917*2,2:17788*5,2:18119*5,2:17959*5,2:17877,2:17927*3,2:1293817,2:412751,1:18703,1:18697*5,1:1235316*2,1:18731*3,1:1225214*2,1:18788,1:18709*2,1:440870*2,1:18708,1:1293695,1:19028,0:17810*5,0:18218*2" },
     },
     DRUID = {
         { spec = "balance", en = "Raid & dungeon: crowd control", fr = "Raid et donjon : contrôle", auto = false, noteEn = "Holds or slows adds", noteFr = "Pour retenir ou ralentir les adds",

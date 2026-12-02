@@ -584,7 +584,7 @@ end
 -- on a line, the chosen one filled in.
 ----------------------------------------------------------------------
 
-local MAX_BUILDS = 8
+local MAX_BUILDS = 10
 
 local function Pennant(parent, width)
     local b = CreateFrame("Button", nil, parent)
@@ -778,9 +778,13 @@ local function RefreshChoosePage()
     end
 
     local list = ns.BuildsForSpec(classFile, ui.chooseSpec)
+    -- Up to 8 builds use full-height rows; more builds get tighter rows so
+    -- the list never runs under the "Best specs" box.
+    local rowHeight = #list > 8 and 32 or 36
     local last
     for i, b in ipairs(ui.buildButtons) do
         local entry = list[i]
+        b:SetHeight(rowHeight)
         if entry then
             local build = entry.build
             b.index = entry.index

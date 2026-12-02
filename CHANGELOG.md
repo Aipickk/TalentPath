@@ -6,6 +6,7 @@
 - Each build shows its points per tree (for example 32/16/3) and a short line on what it is for. Hover a build for the details.
 - "Recommended" tag on the build the guide recommends: Arcane Mage, Affliction and Destruction Warlock, Restoration Druid.
 - New "Best specs for your class" box: best PvE spec in each role, from Wowhead's WoW Forever tier lists (21 November 2026), and best PvP spec, from level 60 battleground and world PvP rankings (26 November 2026). Hover it for the sources.
+- Destruction Warlock: two new builds from Wowhead's guide, "Raid: Sayaad, no Demonology" and "PvP: Soul Link, range version" (109 builds in all).
 - Your chosen build doesn't change: the talents and the order of the lists are the same.
 
 ## 1.5.4
@@ -78,6 +79,7 @@
 - Chaque build affiche ses points par arbre (par exemple 32/16/3) et une courte ligne qui dit à quoi il sert. Survole un build pour le détail.
 - Mention « conseillé » sur le build que le guide recommande : Mage Arcanes, Démoniste Affliction et Destruction, Druide Restauration.
 - Nouveau cadre « Meilleures spécialisations de ta classe » : la meilleure spé PvE dans chaque rôle, d'après les classements Wowhead pour WoW Forever (21 novembre 2026), et la meilleure spé PvP, d'après les classements champs de bataille et JcJ sauvage au niveau 60 (26 novembre 2026). Survole-le pour voir les sources.
+- Démoniste Destruction : deux nouveaux builds tirés du guide Wowhead, « Raid : Sayaad sans Démonologie » et « PvP : Lien spirituel, version portée » (109 builds en tout).
 - Ton build choisi ne change pas : les talents et l'ordre des listes restent les mêmes.
 
 ## 1.5.4
