@@ -8,7 +8,8 @@
 - A reminder pops up at every level with the exact talent, its rank and its tree. Click it to open the full plan.
 - A short chime plays with the reminder (the addon's own sound). You can turn it off and set its volume from 10 to 100 % in the settings, or use `/tpath sound`.
 - "My build" tab: your next talent in large, and the full order from level 10 to 60, with the points you have already passed dimmed.
-- "Choose a build" tab: pick your specialization, then the build that fits what you play.
+- "Choose a build" tab: pick your specialization, then the build that fits what you play. Each build has the name the guide gives it, its points per tree and a short line on what it is for, and the guide's recommended build is tagged.
+- Best specs for your class: the best PvE spec in each role (Wowhead tier lists) and the best PvP spec (level 60 battleground and world PvP rankings).
 - Talent names come from the game, so they appear in your client's language. The interface is in English and French.
 - Hover any talent to see its tooltip.
 - Highlight in the game's talent window: the next talent of your build gets a gold frame (pulsing, with a "+1" badge, when a point is waiting). It follows the points you add before you apply them, and a bar under the window names the talent, its rank and its tree. Talents of your build also get a line in their tooltip. If a talent of the build is not on the tree, the highlight stops there instead of guessing.
@@ -49,7 +50,8 @@ The window uses Cinzel and Inter, under the SIL Open Font License (license files
 - Un rappel apparaît à chaque niveau avec le talent exact, son rang et son arbre.
 - Un petit carillon accompagne le rappel (le son de l'addon). Tu peux le couper et régler son volume de 10 à 100 % dans les réglages, ou utiliser `/chemin son`.
 - Onglet « Mon build » : ton prochain talent et l'ordre complet du niveau 10 au niveau 60.
-- Onglet « Choisir un build » : choisis ta spécialisation puis ton build.
+- Onglet « Choisir un build » : choisis ta spécialisation puis ton build. Chaque build porte le nom que lui donne le guide, ses points par arbre et une courte ligne qui dit à quoi il sert, et le build conseillé par le guide est signalé.
+- Meilleures spécialisations de ta classe : la meilleure spé PvE dans chaque rôle (classements Wowhead) et la meilleure spé PvP (classements champs de bataille et JcJ sauvage au niveau 60).
 - Surbrillance dans la fenêtre des talents du jeu : le prochain talent de ton build reçoit un cadre doré (qui pulse, avec un badge « +1 », quand un point t'attend). Il suit les points que tu ajoutes avant même de les appliquer, et une barre sous la fenêtre indique le talent, son rang et son arbre. Les talents de ton build ont aussi une ligne dans leur infobulle. Si un talent du build n'est pas dans l'arbre, la surbrillance s'arrête là au lieu de deviner.
 - Léger : il ajoute seulement des repères dans la fenêtre des talents, il ne dépense, n'applique ni ne réinitialise jamais de points.
 - Les noms des talents viennent du jeu, dans la langue de ton client. Interface en français et en anglais.

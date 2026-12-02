@@ -630,8 +630,33 @@ local function BuildStop(parent, width)
     b.label:SetPoint("RIGHT", -8, 0)
     b.tag = Text(b, "GameFontHighlightSmall", C.muted)
     b.tag:SetPoint("TOPLEFT", b.label, "BOTTOMLEFT", 0, -2)
-    b:SetScript("OnEnter", function(self) self.hover:Show() end)
-    b:SetScript("OnLeave", function(self) self.hover:Hide() end)
+    b.tag:SetPoint("RIGHT", -8, 0)
+    b:SetScript("OnEnter", function(self)
+        self.hover:Show()
+        local build = self.build
+        if not build then
+            return
+        end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(ns.BuildName(build), C.gold[1], C.gold[2], C.gold[3], 1, true)
+        if build.best then
+            GameTooltip:AddLine(L["BEST_BUILD_TIP"], C.accent[1], C.accent[2], C.accent[3], true)
+        end
+        local note = ns.BuildNote(build)
+        if note then
+            GameTooltip:AddLine(note, 1, 1, 1, true)
+        end
+        GameTooltip:AddLine(string.format(L["SPLIT_TIP"], ns.BuildSplitText(self.classFile, build)),
+            C.muted[1], C.muted[2], C.muted[3], true)
+        if build.auto then
+            GameTooltip:AddLine(L["AUTO_NOTE"], C.muted[1], C.muted[2], C.muted[3], true)
+        end
+        GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function(self)
+        self.hover:Hide()
+        GameTooltip:Hide()
+    end)
     return b
 end
 
@@ -682,6 +707,43 @@ local function BuildChoosePage()
         end)
         ui.buildButtons[i] = b
     end
+
+    -- Best specs of the class, along the bottom of the page.
+    local best = CreateFrame("Frame", nil, page)
+    best:SetPoint("BOTTOMLEFT", 0, 0)
+    best:SetPoint("BOTTOMRIGHT", 0, 0)
+    best:SetHeight(68)
+    best.line = best:CreateTexture(nil, "ARTWORK")
+    best.line:SetColorTexture(unpack(C.cardBorder))
+    best.line:SetPoint("TOPLEFT", 2, 0)
+    best.line:SetPoint("TOPRIGHT", -2, 0)
+    best.line:SetHeight(1)
+    best.title = Text(best, "GameFontNormalSmall", C.gold)
+    best.title:SetPoint("TOPLEFT", 2, -8)
+    best.title:SetText(L["BEST_SPECS"])
+    best.pve = Text(best, "GameFontHighlightSmall", C.text, MAIN_WIDTH - 6)
+    best.pve:SetPoint("TOPLEFT", best.title, "BOTTOMLEFT", 0, -5)
+    best.pvp = Text(best, "GameFontHighlightSmall", C.text, MAIN_WIDTH - 6)
+    best.pvp:SetPoint("TOPLEFT", best.pve, "BOTTOMLEFT", 0, -3)
+    best:EnableMouse(true)
+    best:SetScript("OnEnter", function(self)
+        local data = self.data
+        if not data then
+            return
+        end
+        local fr = ns.LANG == "fr"
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(L["BEST_SPECS"], C.gold[1], C.gold[2], C.gold[3], 1, true)
+        GameTooltip:AddLine(L["BEST_PVE_TIP"], 1, 1, 1, true)
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine(string.format(L["BEST_PVP_LINE"], ns.SpecName(self.classFile, data.pvp)),
+            C.gold[1], C.gold[2], C.gold[3], true)
+        GameTooltip:AddLine(fr and data.pvpFr or data.pvpEn, 1, 1, 1, true)
+        GameTooltip:AddLine(L["BEST_PVP_TIP"], C.muted[1], C.muted[2], C.muted[3], true)
+        GameTooltip:Show()
+    end)
+    best:SetScript("OnLeave", HideTooltip)
+    ui.bestSpecs = best
 end
 
 local function RefreshChoosePage()
@@ -690,6 +752,7 @@ local function RefreshChoosePage()
     if not info or not ns.BUILDS[classFile] then
         ui.chooseMessage:SetText(L["NO_CLASS"])
         ui.chooseMessage:Show()
+        ui.bestSpecs:Hide()
         ui.specLabel:Hide()
         ui.buildLabel:Hide()
         ui.buildSpine:Hide()
@@ -719,24 +782,49 @@ local function RefreshChoosePage()
     for i, b in ipairs(ui.buildButtons) do
         local entry = list[i]
         if entry then
+            local build = entry.build
             b.index = entry.index
-            b.label:SetText(ns.BuildName(entry.build))
+            b.build = build
+            b.classFile = classFile
+            local name = ns.BuildName(build)
+            if build.best then
+                name = name .. "  |cff66a3fa" .. L["BEST_BUILD"] .. "|r"
+            end
+            b.label:SetText(name)
             local isSelected = ns.charDB.buildIndex == entry.index
             b.dot:SetShown(isSelected)
             b.label:SetTextColor(unpack(isSelected and C.gold or C.text))
+            -- Second line: points per tree, then what the build is for.
+            local parts = { ns.BuildSplitText(classFile, build) }
             if isSelected then
-                b.tag:SetText(L["SELECTED"])
-                b.tag:SetTextColor(unpack(C.accent))
-            else
-                b.tag:SetText(entry.build.auto and L["AUTO_TAG"] or L["PICK_HINT"])
-                b.tag:SetTextColor(unpack(C.muted))
+                table.insert(parts, 1, L["SELECTED"])
             end
+            local note = ns.BuildNote(build)
+            if note then
+                parts[#parts + 1] = note
+            elseif build.auto then
+                parts[#parts + 1] = L["AUTO_TAG"]
+            end
+            b.tag:SetText(table.concat(parts, "  ·  "))
+            b.tag:SetTextColor(unpack(isSelected and C.accent or C.muted))
             b:Show()
             last = b
         else
             b:Hide()
         end
     end
+    local best = ns.BEST_SPECS[classFile]
+    if best then
+        local fr = ns.LANG == "fr"
+        ui.bestSpecs.data = best
+        ui.bestSpecs.classFile = classFile
+        ui.bestSpecs.pve:SetText(string.format(L["BEST_PVE"], fr and best.pveFr or best.pveEn))
+        ui.bestSpecs.pvp:SetText(string.format(L["BEST_PVP"], ns.SpecName(classFile, best.pvp)))
+        ui.bestSpecs:Show()
+    else
+        ui.bestSpecs:Hide()
+    end
+
     ui.buildSpine:ClearAllPoints()
     if last then
         ui.buildSpine:SetPoint("TOP", ui.buildButtons[1], "LEFT", NODE_X, 0)

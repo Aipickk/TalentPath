@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0
+
+- Choose a build: builds that only had a number ("Raid & dungeon 1", "Raid 2"...) now carry the name Wowhead's guide gives them, such as "Arcane-Fire", "Pure Arcane", "Impale" or "Restocat" (56 builds renamed, in 16 specializations).
+- Each build shows its points per tree (for example 32/16/3) and a short line on what it is for. Hover a build for the details.
+- "Recommended" tag on the build the guide recommends: Arcane Mage, Affliction and Destruction Warlock, Restoration Druid.
+- New "Best specs for your class" box: best PvE spec in each role, from Wowhead's WoW Forever tier lists (21 November 2026), and best PvP spec, from level 60 battleground and world PvP rankings (26 November 2026). Hover it for the sources.
+- Your chosen build doesn't change: the talents and the order of the lists are the same.
+
 ## 1.5.4
 
 - Feral Druid: the two leveling and open world builds and the second raid and dungeon build follow Wowhead's tank guide as updated on 30 November 2026 (a few points move).
@@ -63,6 +71,14 @@
 ---
 
 # Journal des modifications
+
+## 1.6.0
+
+- Choisir un build : les builds qui n'avaient qu'un numéro (« Raid et donjon 1 », « Raid 2 »...) portent maintenant le nom que leur donne le guide Wowhead, comme « Arcanes-Feu », « Arcanes pur », « Empaler » ou « Restocat » (56 builds renommés, dans 16 spécialisations).
+- Chaque build affiche ses points par arbre (par exemple 32/16/3) et une courte ligne qui dit à quoi il sert. Survole un build pour le détail.
+- Mention « conseillé » sur le build que le guide recommande : Mage Arcanes, Démoniste Affliction et Destruction, Druide Restauration.
+- Nouveau cadre « Meilleures spécialisations de ta classe » : la meilleure spé PvE dans chaque rôle, d'après les classements Wowhead pour WoW Forever (21 novembre 2026), et la meilleure spé PvP, d'après les classements champs de bataille et JcJ sauvage au niveau 60 (26 novembre 2026). Survole-le pour voir les sources.
+- Ton build choisi ne change pas : les talents et l'ordre des listes restent les mêmes.
 
 ## 1.5.4
 

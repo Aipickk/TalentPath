@@ -71,3 +71,74 @@ ns.CLASSES = {
 ns.FIRST_TALENT_LEVEL = 10
 ns.MAX_LEVEL = 60
 ns.TOTAL_POINTS = 51
+
+-- Best specs of each class, shown on the "Choose a build" page.
+-- PvE: Wowhead's WoW Forever tier lists (DPS, healers, tanks, 21 November 2026),
+-- best spec of the class in each role it can play, with its tier.
+-- PvP: level 60 battlegrounds and world PvP, from wowforeverclasses.com (v3,
+-- 26 November 2026, built from the Icy Veins and ConquestCapped PvP lists).
+ns.BEST_SPECS = {
+    WARRIOR = {
+        pveEn = "Fury (DPS, S) · Protection (tank, A)",
+        pveFr = "Fureur (DPS, S) · Protection (tank, A)",
+        pvp = "arms",
+        pvpEn = "Wins with a healer behind it; weaker alone against casters.",
+        pvpFr = "Fort avec un soigneur derrière lui, plus faible seul contre les lanceurs de sorts.",
+    },
+    PALADIN = {
+        pveEn = "Retribution (DPS, S) · Protection (tank, A) · Holy (healer, C)",
+        pveFr = "Vindicte (DPS, S) · Protection (tank, A) · Sacré (soins, C)",
+        pvp = "retribution",
+        pvpEn = "Plate armor, Divine Shield and Hammer of Justice.",
+        pvpFr = "Armure en plaques, Bouclier divin et Marteau de la justice.",
+    },
+    HUNTER = {
+        pveEn = "Survival (DPS, S)",
+        pveFr = "Survie (DPS, S)",
+        pvp = "survival",
+        pvpEn = "Hunters are very strong at level 60.",
+        pvpFr = "Les Chasseurs sont très forts au niveau 60.",
+    },
+    ROGUE = {
+        pveEn = "Combat (DPS, A)",
+        pveFr = "Combat (DPS, A)",
+        pvp = "subtlety",
+        pvpEn = "Chains Cheap Shot, Kidney Shot, Blind and Vanish on one target.",
+        pvpFr = "Enchaîne Coup bas, Aiguillon perfide, Cécité et Disparition sur une cible.",
+    },
+    PRIEST = {
+        pveEn = "Holy (healer, A) · Shadow (DPS, B)",
+        pveFr = "Sacré (soins, A) · Ombre (DPS, B)",
+        pvp = "discipline",
+        pvpEn = "Shields, Penance, Psychic Scream and Mana Burn.",
+        pvpFr = "Boucliers, Pénitence, Cri psychique et Brûlure de mana.",
+    },
+    SHAMAN = {
+        pveEn = "Restoration (healer, S) · Enhancement (DPS, A)",
+        pveFr = "Restauration (soins, S) · Amélioration (DPS, A)",
+        pvp = "enhancement",
+        pvpEn = "Grounding Totem, Purge and Earth Shock counter casters.",
+        pvpFr = "Totem de glèbe, Purge et Horion de terre contre les lanceurs de sorts.",
+    },
+    MAGE = {
+        pveEn = "Fire or Arcane (DPS, A)",
+        pveFr = "Feu ou Arcanes (DPS, A)",
+        pvp = "frost",
+        pvpEn = "Frost Nova, Cone of Cold and Blink keep melee away.",
+        pvpFr = "Nova de givre, Cône de froid et Transfert tiennent les mêlées à distance.",
+    },
+    WARLOCK = {
+        pveEn = "Demonology or Destruction (DPS, S)",
+        pveFr = "Démonologie ou Destruction (DPS, S)",
+        pvp = "demonology",
+        pvpEn = "Fear, Howl of Terror, Death Coil, and Soul Link to soak hits.",
+        pvpFr = "Peur, Hurlement de terreur, Voile mortel, et Lien spirituel pour encaisser.",
+    },
+    DRUID = {
+        pveEn = "Feral (tank, S; DPS, A) · Restoration (healer, A)",
+        pveFr = "Combat farouche (tank, S ; DPS, A) · Restauration (soins, A)",
+        pvp = "feral",
+        pvpEn = "Best flag carrier, with Travel Form and Feral Charge.",
+        pvpFr = "Le meilleur porteur de drapeau, avec la forme de voyage et Charge farouche.",
+    },
+}

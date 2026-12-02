@@ -69,6 +69,28 @@ function ns.BuildName(build)
     return ns.LANG == "fr" and build.fr or build.en
 end
 
+-- Short description of what a build is for, or nil.
+function ns.BuildNote(build)
+    local note = ns.LANG == "fr" and build.noteFr or build.noteEn
+    if note and note ~= "" then
+        return note
+    end
+end
+
+-- Points per talent tree, left to right: "32/16/3".
+function ns.BuildSplitText(classFile, build)
+    if not build.split then
+        local counts = { 0, 0, 0 }
+        for tree, rest in build.picks:gmatch("(%d):([^,]+)") do
+            local times = tonumber(rest:match("%*(%d+)$")) or 1
+            local i = tonumber(tree) + 1
+            counts[i] = counts[i] + times
+        end
+        build.split = table.concat(counts, "/")
+    end
+    return build.split
+end
+
 function ns.SpecName(classFile, spec)
     local info = ns.CLASSES[classFile]
     return info and (ns.LANG == "fr" and info.fr[spec] or info.en[spec]) or spec
