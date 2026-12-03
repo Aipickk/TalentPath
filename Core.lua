@@ -54,15 +54,29 @@ function ns.ClassInfo(classFile)
     return ns.CLASSES[classFile or ns.GetPlayerClass()]
 end
 
--- Builds of one spec, in data order: { {index=i, build=b}, ... }
+-- Builds of one spec: { {index=i, build=b}, ... }, in data order unless a
+-- build has a `sort` value (used to show a build added at the end of the
+-- data next to the build it belongs with).
 function ns.BuildsForSpec(classFile, spec)
     local list = {}
     for i, build in ipairs(ns.BUILDS[classFile] or {}) do
         if build.spec == spec then
-            list[#list + 1] = { index = i, build = build }
+            list[#list + 1] = { index = i, build = build, sort = build.sort or i }
         end
     end
+    table.sort(list, function(a, b)
+        if a.sort ~= b.sort then
+            return a.sort < b.sort
+        end
+        return a.index < b.index
+    end)
     return list
+end
+
+-- Stable name of a build, saved with its index so the choice survives
+-- builds being added or moved in the data.
+function ns.BuildKey(build)
+    return build.spec .. "|" .. build.en
 end
 
 function ns.BuildName(build)
@@ -107,16 +121,35 @@ end
 -- The build chosen on this character, or nil.
 function ns.GetSelectedBuild()
     local classFile = ns.GetPlayerClass()
-    local index = ns.charDB and ns.charDB.buildIndex
+    local db = ns.charDB
+    local index = db and db.buildIndex
     local builds = ns.BUILDS[classFile]
-    if index and builds and builds[index] then
-        return builds[index], classFile
+    if not (index and builds) then
+        return nil, classFile
+    end
+    local key = db.buildKey
+    if key and not (builds[index] and ns.BuildKey(builds[index]) == key) then
+        -- The data moved: find the saved build by its name.
+        for i, build in ipairs(builds) do
+            if ns.BuildKey(build) == key then
+                index = i
+                db.buildIndex = i
+                break
+            end
+        end
+    end
+    local build = builds[index]
+    if build then
+        db.buildKey = ns.BuildKey(build)
+        return build, classFile
     end
     return nil, classFile
 end
 
 function ns.SelectBuild(index)
     ns.charDB.buildIndex = index
+    local builds = ns.BUILDS[ns.GetPlayerClass()]
+    ns.charDB.buildKey = builds and builds[index] and ns.BuildKey(builds[index]) or nil
     if ns.SelectTab then
         ns.SelectTab("path")
     end

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.1
+
+- Fury Warrior: new "Raid: two-handed" build from Wowhead's guide as updated on 1 December 2026 (two-handed Fury, best with Destiny). The usual raid build is now called "Raid: dual wield"; its talents don't change (110 builds in all).
+- Beast Mastery Hunter: the PvP build follows Wowhead's guide as updated on 1 December 2026 (a few points move).
+- Frost Mage: the "AoE farm" build follows Wowhead's current guide (a few points move).
+- Your chosen build now stays chosen even when builds are added or moved in a later update.
+
 ## 1.6.0
 
 - Choose a build: builds that only had a number ("Raid & dungeon 1", "Raid 2"...) now carry the name Wowhead's guide gives them, such as "Arcane-Fire", "Pure Arcane", "Impale" or "Restocat" (56 builds renamed, in 16 specializations).
@@ -72,6 +79,13 @@
 ---
 
 # Journal des modifications
+
+## 1.6.1
+
+- Guerrier Fureur : nouveau build « Raid : arme à deux mains » tiré du guide Wowhead mis à jour le 1er décembre 2026 (Fureur à deux mains, au mieux avec Destinée). Le build de raid habituel s'appelle maintenant « Raid : deux armes » ; ses talents ne changent pas (110 builds en tout).
+- Chasseur Maîtrise des bêtes : le build PvP suit le guide Wowhead mis à jour le 1er décembre 2026 (quelques points changent de place).
+- Mage Givre : le build « Farm de zone (AoE) » suit le guide Wowhead actuel (quelques points changent de place).
+- Ton build choisi reste choisi, même quand une prochaine mise à jour ajoute ou déplace des builds.
 
 ## 1.6.0
 
