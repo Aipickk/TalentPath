@@ -7,7 +7,7 @@ Ideas for future updates. Tick a box when it ships, and add new ideas at the bot
 - [x] 1.3.0: highlight of the next talent in the game's talent window.
 - [x] Test the talent window highlight in game (points waiting, after Apply, second spec).
 - [ ] Update the builds whenever a Wowhead class guide changes.
-- [ ] Replace the generated orders (Rogue, Warlock, Restoration Druid) once Wowhead publishes real ones (checked 29 November 2026: the guides, last updated 4 to 25 November, still give no order).
+- [ ] Replace the generated orders (Rogue, Warlock, Restoration Druid) once Wowhead publishes real ones (checked 9 December 2026: the Subtlety Rogue and Restoration Druid guides, updated on 5 and 8 December, still give no order).
 
 ---
 
@@ -20,4 +20,4 @@ Idées pour les prochaines mises à jour. Coche une case quand c'est sorti, et a
 - [x] 1.3.0 : surbrillance du prochain talent dans la fenêtre des talents du jeu.
 - [x] Tester la surbrillance dans la fenêtre des talents en jeu (points en attente, après Appliquer, deuxième spécialisation).
 - [ ] Mettre les builds à jour quand un guide de classe Wowhead change.
-- [ ] Remplacer les ordres générés (Voleur, Démoniste, Druide Restauration) quand Wowhead en publie de vrais (vérifié le 29 novembre 2026 : les guides, mis à jour entre le 4 et le 25 novembre, ne donnent toujours pas d'ordre).
+- [ ] Remplacer les ordres générés (Voleur, Démoniste, Druide Restauration) quand Wowhead en publie de vrais (vérifié le 9 décembre 2026 : les guides Voleur Finesse et Druide Restauration, mis à jour les 5 et 8 décembre, ne donnent toujours pas d'ordre).

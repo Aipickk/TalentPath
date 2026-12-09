@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.0
+
+- Marksmanship Hunter: the raid and dungeon build and the PvP build follow Wowhead's guide as updated on 4 December 2026 (a few points move).
+- Survival Hunter: the "weaving" raid and dungeon build follows Wowhead's guide as updated on 6 December 2026 (a few points move).
+- Subtlety Rogue: the "deep Subtlety" build follows Wowhead's guide as updated on 5 December 2026 (a few points move; the guide still gives no order, so the addon builds one).
+- Elemental Shaman, from Wowhead's guide as updated on 5 December 2026: the raid build is now "Raid & dungeon: Mana Tide" (a few points move), with a new "Raid: Shamanistic Focus" option; the PvP build is now "PvP: traditional" (new talents), with a new "PvP: Ele/Resto hybrid" option.
+- Enhancement Shaman: the dungeon build follows Wowhead's guide as updated on 7 December 2026 (a few points move).
+- Feral Druid, from Wowhead's tank guide as updated on 6 December 2026: the hybrid tank build is now "Raid & dungeon: Hybrid (tank)" and is tagged Recommended; the pure bear build becomes "Bear-Brained" (new talents); new "Cat-Conscious" tank build; the two leveling builds become "Feral Reach" and "Feral Mending" (a few points move). 113 builds in all.
+- Best specs box: PvE tiers from Wowhead's tier lists of 9 December 2026. Best DPS spec is now Subtlety for Rogues and Enhancement for Shamans; Affliction and Demonology lead for Warlocks; Fury and Retribution are now A; Holy Priest is now S as a healer, Restoration Shaman A.
+- Your chosen build stays chosen, even when its name changed.
+
 ## 1.6.1
 
 - Fury Warrior: new "Raid: two-handed" build from Wowhead's guide as updated on 1 December 2026 (two-handed Fury, best with Destiny). The usual raid build is now called "Raid: dual wield"; its talents don't change (110 builds in all).
@@ -79,6 +90,17 @@
 ---
 
 # Journal des modifications
+
+## 1.7.0
+
+- Chasseur Précision : le build raid et donjon et le build PvP suivent le guide Wowhead mis à jour le 4 décembre 2026 (quelques points changent).
+- Chasseur Survie : le build raid et donjon « alternance » suit le guide Wowhead mis à jour le 6 décembre 2026 (quelques points changent).
+- Voleur Finesse : le build « Finesse profonde » suit le guide Wowhead mis à jour le 5 décembre 2026 (quelques points changent ; le guide ne donne toujours pas d'ordre, l'addon en construit un).
+- Chaman Élémentaire, d'après le guide Wowhead mis à jour le 5 décembre 2026 : le build de raid devient « Raid et donjon : Totem de vague de mana » (quelques points changent), avec une nouvelle option « Raid : Focalisation chamanique » ; le build PvP devient « PvP : traditionnel » (nouveaux talents), avec une nouvelle option « PvP : hybride Élém/Resto ».
+- Chaman Amélioration : le build donjon suit le guide Wowhead mis à jour le 7 décembre 2026 (quelques points changent).
+- Druide Combat farouche, d'après le guide tank Wowhead mis à jour le 6 décembre 2026 : le build tank hybride devient « Raid et donjon : hybride (tank) » avec l'étiquette Conseillé ; le build ours pur devient « Bear-Brained » (nouveaux talents) ; nouveau build tank « Cat-Conscious » ; les deux builds de montée de niveau deviennent « Feral Reach » et « Feral Mending » (quelques points changent). 113 builds en tout.
+- Cadre des meilleures spécialisations : rangs PvE tirés des classements Wowhead du 9 décembre 2026. La meilleure spé DPS devient Finesse pour le Voleur et Amélioration pour le Chaman ; Affliction et Démonologie passent devant chez le Démoniste ; Fureur et Vindicte passent en A ; le Prêtre Sacré passe en S comme soigneur, le Chaman Restauration en A.
+- Ton build choisi reste choisi, même quand son nom a changé.
 
 ## 1.6.1
 
