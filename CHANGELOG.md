@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1
+
+- Fix: the first time you opened the window after logging in, some of its texts could stay empty until a /reload. The window's fonts now load as soon as you log in, and its texts are written again once the fonts are ready.
+
 ## 1.7.0
 
 - Marksmanship Hunter: the raid and dungeon build and the PvP build follow Wowhead's guide as updated on 4 December 2026 (a few points move).
