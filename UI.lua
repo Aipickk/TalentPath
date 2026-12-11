@@ -660,6 +660,42 @@ local function BuildStop(parent, width)
     return b
 end
 
+-- Best race helpers (Data/Races.lua). Race names come from the game
+-- when it can give them, so they match the player's language.
+function ns.PlayerFaction()
+    local faction = UnitFactionGroup and UnitFactionGroup("player")
+    return faction == "Alliance" and "Alliance" or "Horde"
+end
+
+function ns.RaceName(id)
+    if C_CreatureInfo and C_CreatureInfo.GetRaceInfo then
+        local ok, info = pcall(C_CreatureInfo.GetRaceInfo, id)
+        if ok and type(info) == "table" and info.raceName and info.raceName ~= "" then
+            return info.raceName
+        end
+    end
+    local names = ns.RACE_NAMES and ns.RACE_NAMES[id]
+    if names then
+        return ns.LANG == "fr" and names.fr or names.en
+    end
+    return tostring(id)
+end
+
+function ns.RaceListText(list, max)
+    if not list or #list == 0 then
+        return L["RACE_NONE"]
+    end
+    local names = {}
+    for i, id in ipairs(list) do
+        if max and i > max then
+            names[#names + 1] = "..."
+            break
+        end
+        names[#names + 1] = ns.RaceName(id)
+    end
+    return table.concat(names, ", ")
+end
+
 local function BuildChoosePage()
     local page = ui.pages.choose
 
@@ -712,7 +748,7 @@ local function BuildChoosePage()
     local best = CreateFrame("Frame", nil, page)
     best:SetPoint("BOTTOMLEFT", 0, 0)
     best:SetPoint("BOTTOMRIGHT", 0, 0)
-    best:SetHeight(68)
+    best:SetHeight(84)
     best.line = best:CreateTexture(nil, "ARTWORK")
     best.line:SetColorTexture(unpack(C.cardBorder))
     best.line:SetPoint("TOPLEFT", 2, 0)
@@ -725,6 +761,8 @@ local function BuildChoosePage()
     best.pve:SetPoint("TOPLEFT", best.title, "BOTTOMLEFT", 0, -5)
     best.pvp = Text(best, "GameFontHighlightSmall", C.text, MAIN_WIDTH - 6)
     best.pvp:SetPoint("TOPLEFT", best.pve, "BOTTOMLEFT", 0, -3)
+    best.race = Text(best, "GameFontHighlightSmall", C.text, MAIN_WIDTH - 6)
+    best.race:SetPoint("TOPLEFT", best.pvp, "BOTTOMLEFT", 0, -3)
     best:EnableMouse(true)
     best:SetScript("OnEnter", function(self)
         local data = self.data
@@ -740,6 +778,16 @@ local function BuildChoosePage()
             C.gold[1], C.gold[2], C.gold[3], true)
         GameTooltip:AddLine(fr and data.pvpFr or data.pvpEn, 1, 1, 1, true)
         GameTooltip:AddLine(L["BEST_PVP_TIP"], C.muted[1], C.muted[2], C.muted[3], true)
+        local races = self.races
+        if races then
+            GameTooltip:AddLine(" ")
+            GameTooltip:AddLine(string.format(L["BEST_RACE_TITLE"], ns.SpecName(self.classFile, self.spec)),
+                C.gold[1], C.gold[2], C.gold[3], true)
+            GameTooltip:AddLine(string.format(L["BEST_RACE_A"], ns.RaceListText(races.A)), 1, 1, 1, true)
+            GameTooltip:AddLine(string.format(L["BEST_RACE_H"], ns.RaceListText(races.H)), 1, 1, 1, true)
+            GameTooltip:AddLine(fr and races.fr or races.en, 1, 1, 1, true)
+            GameTooltip:AddLine(L["BEST_RACE_TIP"], C.muted[1], C.muted[2], C.muted[3], true)
+        end
         GameTooltip:Show()
     end)
     best:SetScript("OnLeave", HideTooltip)
@@ -780,7 +828,8 @@ local function RefreshChoosePage()
     local list = ns.BuildsForSpec(classFile, ui.chooseSpec)
     -- Up to 8 builds use full-height rows; more builds get tighter rows so
     -- the list never runs under the "Best specs" box.
-    local rowHeight = #list > 8 and 32 or 36
+    -- (the box grew by one line in 1.8.0 for the best race).
+    local rowHeight = #list > 8 and 30 or (#list > 6 and 32 or 36)
     local last
     for i, b in ipairs(ui.buildButtons) do
         local entry = list[i]
@@ -824,6 +873,25 @@ local function RefreshChoosePage()
         ui.bestSpecs.classFile = classFile
         ui.bestSpecs.pve:SetText(string.format(L["BEST_PVE"], fr and best.pveFr or best.pveEn))
         ui.bestSpecs.pvp:SetText(string.format(L["BEST_PVP"], ns.SpecName(classFile, best.pvp)))
+        local races = ns.BEST_RACES and ns.BEST_RACES[classFile] and ns.BEST_RACES[classFile][ui.chooseSpec]
+        ui.bestSpecs.races = races
+        ui.bestSpecs.spec = ui.chooseSpec
+        if races then
+            local picks = ns.PlayerFaction() == "Alliance" and races.A or races.H
+            local text = string.format(L["BEST_RACE"],
+                #picks > 0 and ns.RaceListText(picks, 2) or L["RACE_NONE_SHORT"])
+            local _, _, raceID = UnitRace("player")
+            for _, id in ipairs(picks) do
+                if id == raceID then
+                    text = text .. "  |cff66a3fa" .. L["RACE_YOURS"] .. "|r"
+                    break
+                end
+            end
+            ui.bestSpecs.race:SetText(text)
+            ui.bestSpecs.race:Show()
+        else
+            ui.bestSpecs.race:Hide()
+        end
         ui.bestSpecs:Show()
     else
         ui.bestSpecs:Hide()

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.0
+
+- New: best race for each spec. Under the best specs of your class, a line shows the best race of your faction for the spec selected above, and tells you when it is your race. Hover the box for both factions, a short note and the source: the "Best Race" section of Wowhead's spec overview guides (11 December 2026). In WoW Forever, racial traits are not picked: each race has its own two active and two passive traits, so you choose them by choosing your race.
+- Shadow Priest, from Wowhead's guide as updated on 9 December 2026: the raid build ends with Inner Focus and Silence; the dungeon build takes 4 points in Shadow Focus, starts with the Discipline talents and adds Silence; the PvP build ends with Dark Inspiration (a few points move).
+- Best specs box: Restoration Druid is now S as a healer (Wowhead healer tier list of 10 December 2026).
+- Fix: the window's texts are now redrawn every time the window opens, instead of at most 20 times per session, so they never stay empty after a long play session.
+
 ## 1.7.2
 
 - Fix: some texts of the window still stayed empty the first time it opened after launching the game. The window now switches its texts to the game's font for an instant and back to its own font, which makes the game draw them (tested in game).
@@ -98,6 +105,21 @@
 ---
 
 # Journal des modifications
+
+## 1.8.0
+
+- Nouveau : la meilleure race pour chaque spécialisation. Sous les meilleures spécialisations de ta classe, une ligne donne la meilleure race de ta faction pour la spécialisation choisie plus haut, et te dit quand c'est ta race. Survole le cadre pour voir les deux factions, une courte note et la source : la section « Best Race » des guides de présentation des spécialisations de Wowhead (11 décembre 2026). Dans WoW Forever, les traits raciaux ne se choisissent pas : chaque race a ses deux traits actifs et ses deux traits passifs, on les choisit donc en choisissant sa race.
+- Prêtre Ombre, d'après le guide Wowhead mis à jour le 9 décembre 2026 : le build raid finit par Focalisation améliorée et Silence ; le build donjon met 4 points dans Focalisation de l'ombre, commence par les talents de Discipline et ajoute Silence ; le build PvP finit par Sombre inspiration (quelques points bougent).
+- Cadre des meilleures spécialisations : le Druide Restauration passe en S comme soigneur (classement des soigneurs Wowhead du 10 décembre 2026).
+- Correction : les textes de la fenêtre sont maintenant redessinés à chaque ouverture de la fenêtre, au lieu de 20 fois au plus par session, pour ne jamais rester vides après une longue session de jeu.
+
+## 1.7.2
+
+- Correction : certains textes de la fenêtre restaient encore vides à la première ouverture après le lancement du jeu. La fenêtre passe un instant ses textes sur la police du jeu puis revient à sa propre police, ce qui oblige le jeu à les dessiner (testé en jeu).
+
+## 1.7.1
+
+- Correction : à la première ouverture de la fenêtre après la connexion, certains textes pouvaient rester vides jusqu'à un /reload. Les polices de la fenêtre se chargent maintenant dès la connexion, et ses textes sont réécrits une fois les polices prêtes.
 
 ## 1.7.0
 

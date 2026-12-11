@@ -210,23 +210,40 @@ do
     end
     ns.ThemeRedraw = Redraw
 
-    -- When the window refreshes, redraw it a little later (at most once
-    -- every 5 seconds, 20 times per session): the font file may still be
-    -- loading when the window first opens.
-    local passes, last = 0, -100
+    -- Each time an addon window opens, redraw it 0.5, 2 and 5 seconds later
+    -- (the font file may still be loading). Each window is found from its
+    -- visible themed texts, and its OnShow is hooked once. This replaces
+    -- the old limit of 20 redraws per session, which could be used up
+    -- before a window opened (same fix as Tailoring Assistant 1.2.3).
+    local hooked = setmetatable({}, { __mode = "k" })
+    local function Burst()
+        if C_Timer and C_Timer.After then
+            C_Timer.After(0.5, Redraw)
+            C_Timer.After(2, Redraw)
+            C_Timer.After(5, Redraw)
+        end
+    end
+    local function WindowOf(fs)
+        local f = fs:GetParent()
+        while f and f.GetParent and f:GetParent() and f:GetParent() ~= UIParent do
+            f = f:GetParent()
+        end
+        return f
+    end
     local function Schedule()
-        if redrawing or passes >= 20 or not (C_Timer and C_Timer.After) then
+        if redrawing then
             return
         end
-        local now = GetTime and GetTime() or 0
-        if now - last < 5 then
-            return
+        for fs in pairs(themed) do
+            if fs:IsVisible() then
+                local window = WindowOf(fs)
+                if window and not hooked[window] and window.HookScript then
+                    hooked[window] = true
+                    window:HookScript("OnShow", Burst)
+                    Burst()
+                end
+            end
         end
-        last = now
-        passes = passes + 1
-        C_Timer.After(0.5, Redraw)
-        C_Timer.After(2, Redraw)
-        C_Timer.After(5, Redraw)
     end
 
     local watcher = CreateFrame("Frame")

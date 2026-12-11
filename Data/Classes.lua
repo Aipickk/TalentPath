@@ -73,7 +73,8 @@ ns.MAX_LEVEL = 60
 ns.TOTAL_POINTS = 51
 
 -- Best specs of each class, shown on the "Choose a build" page.
--- PvE: Wowhead's WoW Forever tier lists (DPS, healers, tanks, 9 December 2026),
+-- PvE: Wowhead's WoW Forever tier lists (DPS and tanks 9 December 2026,
+-- healers 10 December 2026),
 -- best spec of the class in each role it can play, with its tier.
 -- PvP: level 60 battlegrounds and world PvP, from wowforeverclasses.com (v3,
 -- 26 November 2026, built from the Icy Veins and ConquestCapped PvP lists).
@@ -135,8 +136,8 @@ ns.BEST_SPECS = {
         pvpFr = "Peur, Hurlement de terreur, Voile mortel, et Lien spirituel pour encaisser.",
     },
     DRUID = {
-        pveEn = "Feral (tank, S; DPS, A) · Restoration (healer, A)",
-        pveFr = "Combat farouche (tank, S ; DPS, A) · Restauration (soins, A)",
+        pveEn = "Feral (tank, S; DPS, A) · Restoration (healer, S)",
+        pveFr = "Combat farouche (tank, S ; DPS, A) · Restauration (soins, S)",
         pvp = "feral",
         pvpEn = "Best flag carrier, with Travel Form and Feral Charge.",
         pvpFr = "Le meilleur porteur de drapeau, avec la forme de voyage et Charge farouche.",
