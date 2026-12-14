@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.2
+
+- Arms Warrior PvE build, from Wowhead's guide as updated on 13 December 2026: Unbridled Wrath (5 points) instead of Lingering Rage, Reckless Swings instead of the 2nd point of Improved Bloodrage. The build now shows the guide's two flex choices: Lingering Rage if you want more damage outside boss fights, and a 2nd point of Improved Bloodrage instead of Reckless Swings if you are new to Arms.
+- The Retribution Paladin builds (guide updated on 13 December 2026) don't change.
+
 ## 1.8.1
 
 - Fire Mage, from Wowhead's guide as updated on 13 December 2026: new "Raid & dungeon: Scorch deep Fire" build (Scorch instead of Fireball, with Burning Soul), shown right after the deep Fire build; new talent orders for the Frostfire and PvP builds.
@@ -111,6 +116,17 @@
 ---
 
 # Journal des modifications
+
+## 1.8.2
+
+- Build PvE du Guerrier Armes, d'après le guide Wowhead mis à jour le 13 décembre 2026 : Colère débridée (5 points) au lieu de Lingering Rage, Reckless Swings au lieu du 2e point de Rage sanguinaire améliorée. Le build affiche maintenant les deux choix libres du guide : Lingering Rage pour plus de dégâts hors des combats de boss, et un 2e point de Rage sanguinaire améliorée au lieu de Reckless Swings si tu débutes en Armes.
+- Les builds du Paladin Vindicte (guide mis à jour le 13 décembre 2026) ne changent pas.
+
+## 1.8.1
+
+- Mage Feu, d'après le guide Wowhead mis à jour le 13 décembre 2026 : nouveau build « Raid et donjon : Feu profond Brûlure » (Brûlure au lieu de Boule de feu, avec Âme ardente), affiché juste après le build Feu profond ; nouveaux ordres de talents pour les builds Givrefeu et PvP.
+- Mage Arcanes PvP, d'après le guide Wowhead mis à jour le 13 décembre 2026 : nouvel ordre de talents (mêmes talents à la fin).
+- Build raid du Chaman Amélioration, d'après le guide Wowhead mis à jour le 12 décembre 2026 : Frappe-tempête améliorée passe de 2 points à 1, le point libéré va dans Focalisation des flots (Restauration), et Frappe-tempête passe avant Rafale.
 
 ## 1.8.0
 

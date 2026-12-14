@@ -7,8 +7,8 @@ local _, ns = ...
 -- order and the addon uses a valid order built from the final build.
 ns.BUILDS = {
     WARRIOR = {
-        { spec = "arms", en = "PvE", fr = "PvE", auto = false,
-          picks = "0:12282*3,0:12286*3,0:12290*2,0:12295*3,0:12834*3,0:12296,0:16493*2,0:12163*3,0:12292,0:1289682*2,0:1290261*5,0:12862*2,0:12294,2:12301*2,1:12320*5,0:1310222,1:1323964*5,1:12317*5,1:20502*2" },
+        { spec = "arms", en = "PvE", fr = "PvE", auto = false, noteEn = "Flex: Lingering Rage for trash, 2nd Improved Bloodrage for Reckless Swings", noteFr = "Au choix : Lingering Rage hors boss, 2e Rage sanguinaire améliorée au lieu de Reckless Swings",
+          picks = "0:12282*3,0:12286*3,0:12290*2,0:12295*3,0:12834*3,0:12296,0:16493*2,0:12163*3,0:12292,0:1289682*2,0:1290261*5,0:12862*2,0:12294,2:12301,1:12320*5,0:1310222,1:12322*5,1:12317*5,1:1329555,1:20502*2" },
         { spec = "arms", en = "PvP", fr = "PvP", auto = false,
           picks = "0:12286*3,0:16462*2,0:12290*2,0:12295*3,0:12296,0:12834*3,0:16462,0:16493*2,0:12163*3,0:1310222,0:1289682*2,0:1290261*5,0:12289*3,0:12292,0:12294,1:12320*5,1:12321*5,1:12323,1:12317*5,0:12862*2" },
         { spec = "arms", en = "Leveling", fr = "Montée de niveau", auto = false,
