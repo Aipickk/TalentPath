@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.1
+
+- Fire Mage, from Wowhead's guide as updated on 13 December 2026: new "Raid & dungeon: Scorch deep Fire" build (Scorch instead of Fireball, with Burning Soul), shown right after the deep Fire build; new talent orders for the Frostfire and PvP builds.
+- Arcane Mage PvP, from Wowhead's guide as updated on 13 December 2026: new talent order (same final talents).
+- Enhancement Shaman raid build, from Wowhead's guide as updated on 12 December 2026: Improved Stormstrike goes from 2 points to 1, the freed point goes into Tidal Focus (Restoration), and Stormstrike now comes before Flurry.
+
 ## 1.8.0
 
 - New: best race for each spec. Under the best specs of your class, a line shows the best race of your faction for the spec selected above, and tells you when it is your race. Hover the box for both factions, a short note and the source: the "Best Race" section of Wowhead's spec overview guides (11 December 2026). In WoW Forever, racial traits are not picked: each race has its own two active and two passive traits, so you choose them by choosing your race.
