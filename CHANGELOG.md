@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.3
+
+- Fix: Protection Warrior PvP build. Since Blizzard's hotfixes of 15 December 2026, Iron Will has 3 ranks instead of 5, so the build could no longer be finished. It now takes 3 points in Iron Will, and the 2 freed points go to Improved Bloodrage (a note on the build says so) until Wowhead updates its guide, still dated 4 November.
+- Fury Warrior dungeon build, from Wowhead's guide as updated on 14 December 2026: the last 3 points of Enrage now come right after Death Wish (same final talents).
+- Best race for Frost Mage, from Wowhead's overview as updated on 15 December 2026: still no clear best race; the note now says that the Undead's Will of the Forsaken is the least redundant Horde trait for a Mage.
+
 ## 1.8.2
 
 - Arms Warrior PvE build, from Wowhead's guide as updated on 13 December 2026: Unbridled Wrath (5 points) instead of Lingering Rage, Reckless Swings instead of the 2nd point of Improved Bloodrage. The build now shows the guide's two flex choices: Lingering Rage if you want more damage outside boss fights, and a 2nd point of Improved Bloodrage instead of Reckless Swings if you are new to Arms.

@@ -16,7 +16,7 @@ ns.BUILDS = {
         { spec = "fury", en = "Raid: dual wield", fr = "Raid : deux armes", auto = false, noteEn = "Two one-handed weapons, the usual choice", noteFr = "Deux armes à une main, le choix habituel",
           picks = "0:12286*3,0:12282*2,0:12295*3,0:12282,0:12290,0:12834*3,0:12296,0:12290,0:16493*2,1:12320*5,1:12322*5,1:1323963*3,1:12317*2,1:23584*5,1:1329555,1:20502*2,1:12328,1:20500*2,1:1310315*2,1:12319*3,1:23881,1:12317*2" },
         { spec = "fury", en = "Dungeon", fr = "Donjon", auto = false,
-          picks = "0:12286*3,0:12282*2,0:12295*3,0:12282,0:12290,0:12834*3,0:12296,0:12290,0:16493*2,1:12320*5,1:12322*5,1:1323963*3,1:12317*2,1:23584*5,1:1329555,1:12328,1:1310315*2,1:12319*3,1:23881,1:12317*3,1:20502*2,1:1323964" },
+          picks = "0:12286*3,0:12282*2,0:12295*3,0:12282,0:12290,0:12834*3,0:12296,0:12290,0:16493*2,1:12320*5,1:12322*5,1:1323963*3,1:12317*2,1:23584*5,1:1329555,1:12328,1:12317*3,1:1310315*2,1:12319*3,1:23881,1:20502*2,1:1323964" },
         { spec = "fury", en = "PvP", fr = "PvP", auto = false,
           picks = "0:12286*3,0:16462*2,0:12295*3,0:12290*2,0:12834*3,0:12296,0:16462,0:16493*2,1:12320*5,1:12321*5,1:12323,1:16487*3,1:1323963,1:1329555,1:12317*4,1:1323967*2,1:20504*2,1:20500*2,1:12328,1:12319*3,1:23881,1:1310315*2,1:12317" },
         { spec = "protection", en = "Raid: standard", fr = "Raid : standard", auto = false, noteEn = "Deep Protection", noteFr = "Protection profonde",
@@ -31,8 +31,8 @@ ns.BUILDS = {
           picks = "2:12298*5,2:12797*3,2:12287*2,2:1310316*2,2:12287,2:12792*2,2:1310317,2:12792,2:12975,2:12297*2,2:12809,2:29787*3,2:12312,2:16538*5,2:23922,2:12312,1:12320*5,1:12322*5,1:12317*5,0:16462*4" },
         { spec = "protection", en = "Dungeon: Sweeping Strikes cleave", fr = "Donjon : Attaques circulaires", auto = false, noteEn = "Most damage, needs stance dancing", noteFr = "Le plus de dégâts, change de posture",
           picks = "0:16462*4,2:12298*5,2:12797*3,2:12287*2,2:1310316*2,2:12792*3,2:1310317,2:12975,2:12287,0:16462,0:12286*3,0:12282*3,0:12834*3,0:12295*3,0:12296,0:16493*2,0:12292,0:1290261*5,1:12320*5,0:12862*2" },
-        { spec = "protection", en = "PvP", fr = "PvP", auto = false,
-          picks = "1:12320*5,2:12298*5,2:12962*5,2:12797*3,2:12975,2:1310316*2,2:12313*3,2:1310317,2:12311*2,2:29787*3,2:12809,2:16538*5,2:23922,1:12322*5,1:16487*3,1:12317*5,1:12323" },
+        { spec = "protection", en = "PvP", fr = "PvP", auto = false, noteEn = "Iron Will now has 3 ranks: 2 points go to Improved Bloodrage until the guide is updated", noteFr = "Volonté de fer n'a plus que 3 rangs : 2 points vont dans Rage sanguinaire améliorée en attendant le guide",
+          picks = "1:12320*5,2:12298*5,2:12962*3,2:12301*2,2:12797*3,2:12975,2:1310316*2,2:12313*3,2:1310317,2:12311*2,2:29787*3,2:12809,2:16538*5,2:23922,1:12322*5,1:16487*3,1:12317*5,1:12323" },
         -- Added in 1.6.1 at the end of the list so saved choices keep their index;
         -- sort = 4.5 shows it right after the Fury raid build (4th in this list).
         { spec = "fury", en = "Raid: two-handed", fr = "Raid : arme à deux mains", auto = false, sort = 4.5, noteEn = "Two-handed Fury, best with Destiny", noteFr = "Fureur à deux mains, au mieux avec Destinée",

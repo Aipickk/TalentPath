@@ -1,7 +1,8 @@
 local _, ns = ...
 
 -- Best race of each spec, from the "Best Race" section of Wowhead's
--- WoW Forever spec overview guides (read on 11 December 2026).
+-- WoW Forever spec overview guides (read on 11 December 2026; Frost Mage
+-- read again on 16 December 2026, guide updated on 15 December).
 -- In Forever, racial traits are not picked: each race has two active and
 -- two passive traits of its own, so the only choice is the race itself,
 -- when the character is created.
@@ -101,8 +102,8 @@ ns.BEST_RACES = {
             en = "All races are within about 0.5% in PvE: pick the one you like.",
             fr = "Toutes les races sont à environ 0,5 % près en PvE : prends celle qui te plaît." },
         frost = { A = {}, H = {},
-            en = "No clear best race. Skyborne are very good for levelling; Troll and Orc have strong cooldowns.",
-            fr = "Pas de meilleure race nette. Les Éolides sont très bons pour monter de niveau ; Troll et Orc ont de bons temps de recharge." },
+            en = "No clear best race. Horde: Undead's Will of the Forsaken is the least redundant trait for a Mage. Alliance: Skyborne help while levelling.",
+            fr = "Pas de meilleure race nette. Horde : Volonté des Réprouvés du Mort-vivant est le trait le moins redondant pour un Mage. Côté Alliance, les Éolides aident à monter de niveau." },
     },
     WARLOCK = {
         affliction = { A = { 1 }, H = { 2 },
