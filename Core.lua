@@ -302,10 +302,15 @@ SlashCmdList["TALENTPATH"] = function(msg)
         ns.Print(ns.db.highlight and L["HIGHLIGHT_ON"] or L["HIGHLIGHT_OFF"])
     elseif msg == "reset" then
         ns.ResetPosition()
+        if ns.ResetNewsPosition then
+            ns.ResetNewsPosition()
+        end
         ns.Print(L["RESET_DONE"])
     elseif msg == "minimap" or msg == "minicarte" then
         local m = ns.db.minimap or {}
         ns.SetMinimapButtonShown(m.hide == true)
+    elseif msg == "news" or msg == "nouveautes" or msg == "nouveautés" then
+        ns.ToggleNews()
     elseif msg == "help" or msg == "aide" or msg == "?" then
         ns.Print(L["HELP"])
     else

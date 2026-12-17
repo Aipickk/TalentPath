@@ -111,8 +111,8 @@ ns.BUILDS = {
           picks = "0:14524*2,0:1225132*3,0:18551*5,0:1309957,0:14521*3,0:14751,0:14748*3,0:402000,0:1225132,0:402174,0:425280*5,1:14889*5,1:18530*5,1:15237,1:14892*3,1:14908,1:14912*3,0:431622*3,0:1225132,0:10060,0:14520*2" },
         { spec = "discipline", en = "PvP", fr = "PvP", auto = false,
           picks = "0:1225132*5,0:14523*3,0:14531*2,0:14751,0:14748*3,0:14521*3,0:402000,0:14750*2,0:14747*3,0:402174,1:14913*3,1:14908*2,1:27900*5,1:27811*3,1:14892,2:15326*5,0:425280*4,1:14892*2,1:1328569,0:425280" },
-        { spec = "holy", en = "Raid", fr = "Raid", auto = false,
-          picks = "1:14908*3,1:14889*5,1:18530*5,1:14892*3,1:1328569,1:14912*3,1:20711,1:14901*5,1:1317006*2,1:14898*3,1:401859,0:1225132*5,0:18551*5,0:14521*3,0:14751,0:14520*3,1:14913*2" },
+        { spec = "holy", en = "Raid: general", fr = "Raid : général", auto = false, noteEn = "Recommended: Divine Fury and Inner Focus, can heal a tank alone", noteFr = "Conseillé : Fureur divine et Focalisation améliorée, peut soigner un tank seul",
+          picks = "0:1225132*5,0:18551*5,0:14521*3,0:14748*3,0:402000,1:14908*3,1:14913*3,1:14889*2,0:14520*2,0:14751,1:18530*2,1:14892*3,1:18530*2,1:1328569,1:14912*3,1:18530,1:14901*5,1:20711,1:14898*3,1:1317006,1:401859" },
         { spec = "holy", en = "Dungeon", fr = "Donjon", auto = false,
           picks = "0:1225132*5,0:18551*5,0:14521*3,0:14748*3,0:14751,0:14520*2,1:14908*3,1:14889*5,1:18530*5,1:14892*3,1:1328569,1:14912*3,1:1317006*2,1:14901*3,1:14898*3,0:14520,0:402174,1:14901,1:20711" },
         { spec = "holy", en = "PvP", fr = "PvP", auto = false,
@@ -123,6 +123,10 @@ ns.BUILDS = {
           picks = "2:15260*4,0:1225132*5,0:14523*3,0:18551*2,0:14521*3,2:15270,2:15275*2,2:17322*2,2:15273*4,2:15407,2:1225139*2,2:15257*3,2:15286,2:1326159*5,2:1309950*2,2:15259*5,2:15473,2:15270*4,2:15487" },
         { spec = "shadow", en = "PvP", fr = "PvP", auto = false,
           picks = "2:15326*5,0:1225132*5,0:14523*3,0:14531*2,0:14748*3,0:14521*2,2:15275*2,2:17322*2,2:15260,2:15407,2:15392*2,2:1225139*2,2:15286,2:15257*3,1:14913*3,2:15260,2:1309950*2,2:15487,2:15260*2,2:15259*5,2:15473,0:14521,2:1326159" },
+        -- Added in 1.9.0 at the end of the list so saved choices keep their index;
+        -- sort = 4.5 shows it right after the Holy raid build (4th in this list).
+        { spec = "holy", en = "Raid: throughput", fr = "Raid : débit de soins", auto = false, sort = 4.5, noteEn = "Most raid healing, with Holy Nova; only when co-healers keep the tank up", noteFr = "Le plus de soins de raid, avec Nova sacrée ; seulement si d'autres soigneurs gardent le tank",
+          picks = "0:1225132*5,0:18551*5,0:14521*3,0:14748*3,0:402000,0:14520*3,1:14889*5,1:14908*3,1:14913*3,1:14892*3,1:15237,1:1328569,1:14912*3,1:27789,1:14901*5,1:20711,1:14898*3,1:1317006,1:401859" },
     },
     SHAMAN = {
         { spec = "elemental", en = "Raid & dungeon: Mana Tide", fr = "Raid et donjon : Totem de vague de mana", auto = false, noteEn = "Mana for the group, also the best in dungeons", noteFr = "Du mana pour le groupe, aussi le meilleur en donjon",

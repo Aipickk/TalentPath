@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.0
+
+English:
+- Holy Priest, from Wowhead's guide as updated on 17 December 2026: the raid build becomes "Raid: general" (the one the guide recommends: Divine Fury and Inner Focus, so you can heal a tank alone; it now starts in Discipline).
+- New Holy Priest build "Raid: throughput", shown right after it: 5 points in Holy Specialization, Holy Nova and Holy Reach, for the most raid healing when other healers keep the tank up.
+- The Holy Priest dungeon and PvP builds and the Enhancement Shaman PvP builds (Control and Sustain, guide of 16 December) already matched the guides.
+- What's new window: after each update, the changes open once at login (never in combat, nothing on a fresh install). "Don't show again" box, and /tpath news opens it again.
+
+Français :
+- Prêtre Sacré, d'après le guide Wowhead mis à jour le 17 décembre 2026 : le build de raid devient « Raid : général » (celui que le guide conseille : Fureur divine et Focalisation améliorée, pour pouvoir soigner un tank seul ; il commence maintenant par Discipline).
+- Nouveau build Prêtre Sacré « Raid : débit de soins », juste après : 5 points en Spécialisation du Sacré, Nova sacrée et Portée sacrée, pour le plus de soins de raid quand d'autres soigneurs gardent le tank.
+- Les builds donjon et PvP du Prêtre Sacré et les builds PvP du Chaman Amélioration (Contrôle et Endurance, guide du 16 décembre) correspondaient déjà aux guides.
+- Fenêtre des nouveautés : après chaque mise à jour, les changements s'ouvrent une fois à la connexion (jamais en combat, rien sur une installation neuve). Case « Ne plus afficher », et /chemin nouveautes la rouvre.
+
 ## 1.8.3
 
 - Fix: Protection Warrior PvP build. Since Blizzard's hotfixes of 15 December 2026, Iron Will has 3 ranks instead of 5, so the build could no longer be finished. It now takes 3 points in Iron Will, and the 2 freed points go to Improved Bloodrage (a note on the build says so) until Wowhead updates its guide, still dated 4 November.
